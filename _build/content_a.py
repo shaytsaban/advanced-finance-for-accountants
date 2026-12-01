@@ -7,7 +7,7 @@ COURSE = 'מימון מתקדם לחשבונאים'
 INST = 'המכללה למנהל · מסלול חשבונאות'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 1}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 # Shay, 2026-11-03: lesson 1 ended before amortizing bonds. From that slide on, the content is lesson 2.
 LMETA = {
@@ -29,9 +29,14 @@ LMETA = {
          next_h='מק״מ, אג״ח צמיתה (קונסול) ומח״מ', next_t='אג״ח קצרות: מק״מ, מלווה קצר מועד. אג״ח אינסופיות: אג״ח צמיתה (קונסול). ואחר כך מח״מ על כל היבטיו: המשמעות, החישוב, והרגישות של מחיר האג״ח לשינוי בריבית. לפני המפגש: תרגילי הבית של שיעור 4, פרק 4 בקובץ התרגילים.'),
  # Shay, 2026-11-24: lesson 4 stopped at slide 19. What was left opens lesson 5, built in full the same day.
  5: dict(date='1.12.2026', h1=('אג״ח:', 'מק״מ, אג״ח צמיתה ומח״מ'), title='מק״מ, אג״ח צמיתה ומח״מ',
-         sub='שני סוגי אג״ח חדשים: מק״מ, אג״ח של תשלום אחד, ואג״ח צמיתה, קופון לתמיד. ואחר כך מח״מ על כל היבטיו: המשמעות, החישוב והרגישות לריבית.', chip='אחת עשרה שאלות, שתי בדיקות ועשרה תרגילים אמריקאיים, לפי סדר קובץ התרגילים',
-         cover='מק״מ: ספירת ימים, תשואה ומחיר. אג״ח צמיתה: שווי והחזקה. מח״מ: המשמעות, החישוב בטבלה, רגישות המחיר לריבית, ועשרה תרגילים אמריקאיים לעבודה עצמית, לפי סדר קובץ התרגילים.',
-         next_h='אג״ח צמודות למדד ולדולר', next_t='אג״ח שהקרן והריבית שלהן צמודות למדד המחירים לצרכן או לשער הדולר. לפני המפגש: תרגילי הבית של שיעור 5, פרק 5 בקובץ התרגילים.')}[LESSON]
+         sub='שני סוגי אג״ח חדשים: מק״מ, אג״ח של תשלום אחד, ואג״ח צמיתה, קופון לתמיד. ואחר כך מח״מ על כל היבטיו: המשמעות, החישוב והרגישות לריבית.', chip='עשר שאלות ותשעה תרגילים אמריקאיים, לפי סדר קובץ התרגילים',
+         cover='מק״מ: ספירת ימים, תשואה ומחיר. אג״ח צמיתה: שווי והחזקה. מח״מ: המשמעות, רגישות המחיר לריבית והחישוב בטבלה בארבעה שלבים, ותשעה תרגילים אמריקאיים לעבודה עצמית, לפי סדר קובץ התרגילים.',
+         next_h='המשך המח״מ, ואג״ח צמודות', next_t='ממשיכים במח״מ מהנקודה שבה עצרנו: מח״מ כשהמחיר אינו 100, מקרי קצה, ובחירת אג״ח לפי צפי לריבית. אחר כך אג״ח צמודות למדד ולדולר. לפני המפגש: תרגילי הבית של שיעור 5, פרק 5 בקובץ התרגילים.'),
+ # Shay, 2026-12-01: lesson 5 stopped at slide 26. The rest of duration opens lesson 6, a draft until the meeting.
+ 6: dict(date='8.12.2026', draft=True, h1=('מח״מ:', 'מקרי קצה, ואג״ח צמודות'), title='מח״מ: מקרי קצה, ואג״ח צמודות (טיוטה)',
+         sub='טיוטה. ממשיכים במח״מ: מח״מ כשהמחיר אינו 100, מקרי קצה, ובחירת אג״ח לפי צפי לריבית. אחר כך אג״ח צמודות למדד ולדולר.', chip='טיוטה: תושלם לפני המפגש',
+         cover='טיוטה: המשך המח״מ. אג״ח צמודות יתווספו לפני המפגש.',
+         next_h='תמחור מניות', next_t='מודל הדיבידנדים, תשואת דיבידנד ומכפיל רווח. לפני המפגש: תרגילי הבית של שיעור 6, פרק 6 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
 CUR = [None]       # current part number
@@ -526,5 +531,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5a.py']}[LESSON]:
+for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6a.py']}[LESSON]:
     exec(R(_f))

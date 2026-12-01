@@ -433,3 +433,5 @@ p.reqh{margin:6px 0 2px!important}
 .vtab{font-size:17px;margin-top:6px}.vtab td:first-child{white-space:nowrap;text-align:center}
 .m sup.sf,.eq sup.sf,sup.sf{vertical-align:1.15em;font-size:.6em}sup.sf .frac,.eq sup.sf .frac{vertical-align:baseline;margin:0 1px;line-height:1.1}sup.sf .frac>span{padding:0 3px}
 .tbl2.mapt td,.tbl2.mapt th{font-size:21px;padding:10px 14px}
+.stg{margin-bottom:10px;border-right:8px solid;padding:12px 18px}.stg .sh{display:block;font-size:22px;margin-bottom:4px}.stg .eq{margin:6px 0}.stg.g1{border-color:#2e9e4f;background:#e6f6e1}.stg.g2{border-color:#c2338f;background:#fbe3f3}.stg.g3{border-color:#d98a00;background:#ffefd2}.stg.g4{border-color:#1b2d55;background:#eef1f8}.durst th:nth-child(2){background:#2e9e4f}.durst th:nth-child(3){background:#c2338f}.durst.s34 th:nth-child(2){background:#c2338f}.durst.s34 th:nth-child(3){background:#d98a00}
+code.xl .n,code.xl .xlf{display:inline;unicode-bidi:normal}.demo code.xl{font-size:17px;white-space:nowrap}.row>.st.def.wide,.row>.def.wide{flex:1.55}
