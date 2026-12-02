@@ -16,17 +16,16 @@ RELAID = {
                  ('תשואה לתקופת החזקה (HPR)', ['3.7', '3.8', '3.16', '3.17', '4.8', '4.11', '4.15', '4.19'])], exams=['3E1', '3E2', '4E2']),
  5: dict(title='מק״מ, אג״ח צמיתה, ומח״מ ורגישות המחיר לריבית',
          groups=[('מק״מ', ['4.1', '4.3', '4.4', '4.6']), ('אג״ח צמיתה', ['4.2', '4.5', '4.7', '4.17']), ('מח״מ: המשמעות, הרגישות לריבית והחישוב', ['4.9', '4.10'])], exams=['4E1']),
- # Shay, 2026-12-01: lesson 5 stopped at slide 26, after the duration table. The choice of bonds by an expected change in rates opens lesson 6,
- # with the duration refresher of the old chapter 5, and then the old chapter 5 itself: indexed bonds.
- 6: dict(title='מח״מ: מקרי קצה ובחירת אג״ח לפי צפי לריבית, ואג״ח צמודות למדד ולדולר',
-         groups=[('מח״מ: רגישות לריבית ובחירת אג״ח לפי צפי', ['5.2', '4.12']),
-                 ('ריאלי מול נומינלי, ומחיר אג״ח צמודה', ['5.1', '5.3', '5.4', '5.5', '5.6']),
-                 ('חילוץ תשואה ריאלית ותמורת הנפקה', ['5.7', '5.8', '5.12']),
-                 ('התאמות זמן והצמדה בשרשרת', ['5.9', '5.10', '5.11', '5.13', '5.14']),
-                 ('תרגילים מאתגרים', ['5.15', '5.16', '5.17'])], exams=['5E1', '5E2']),
+ # Shay, 2026-12-01: lesson 5 stopped at slide 26, after the duration table. Shay, 2026-12-02: lesson 6 is all duration, so its chapter holds the
+ # duration refresher of the old chapter 5 and the choice of bonds by an expected change in rates; the old duration chapter (5A) follows it as 6A,
+ # and the old chapter 5, indexed bonds, moves to 7.
+ 6: dict(title='מח״מ: בחירת אג״ח לפי צפי לריבית',
+         groups=[('מח״מ: בחירת אג״ח לפי צפי לריבית', ['4.12'])], exams=[]),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
 }
 # the chapters after them keep their content and move one lesson forward: old label -> new label
-SHIFT = [('5א', '6א'), ('6', '7'), ('7', '8'), ('9', '10')]
+SHIFT = [('5א', '6א'), ('5', '7'), ('6', '8'), ('7', '9'), ('9', '11')]
+# a lesson whose homework also takes a whole moved chapter: lesson -> new labels of those chapters
+EXTRA = {6: ['6א']}
 
 NEW = {}        # old key -> new label ('2.5', or 'בחינה 1' inside its chapter) ; CH[old key] -> new chapter
 CH = {}

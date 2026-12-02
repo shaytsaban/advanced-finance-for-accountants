@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 UP = [(2, 'אג״ח לשיעורין, ומחיר לפי תאריכים, לפני ואחרי קופון'), (3, 'חילוץ תשואה לפדיון ותשואה לתקופת החזקה'), (4, 'מלווה קצר מועד (מק״מ), אג״ח צמיתה ומשמעות משך החיים הממוצע (מח״מ)'), (5, 'אג״ח צמודות למדד ולדולר'), (6, 'תמחור מניות: מודל הדיבידנדים, תשואת דיבידנד ומכפיל רווח'), (7, 'תמחור מניות: הזדמנויות צמיחה, מכפיל ענפי ודיבידנד רבעוני'), (8, 'מחיר ההון של החברה: ביטא ומחיר הון ממוצע משוקלל'), ('9 ו-10', 'מינוף פיננסי: מודיליאני ומילר, בלי מסים ועם מסים'), (11, 'חכירה לעומת רכישה')]
 UP = UP[1:]   # lesson 2 has its card
-UP = [((n + 1) if isinstance(n, int) else '10 ו-11', t) for n, t in UP[3:]]   # lessons 3 to 6 have cards (6 is a draft)
+UP = [((n + 2) if isinstance(n, int) else '11 ו-12', t) for n, t in UP[2:]]   # lessons 3 to 6 have cards (6 is a draft); duration took two lessons, so the rest move two forward
 ups = ''.join(f'<li><span class="un">{n(i if isinstance(i, int) else i.replace(" ו-", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 # Shay, 2026-11-03: lesson 1 ended before amortizing bonds; they open lesson 2. Homework is cut from chapter 1 by what each lesson taught.
 LESSONS = [
@@ -28,14 +28,16 @@ LESSONS = [
              'תרגול עצמי: שמונה שאלות אמריקאיות עם גיליון קטן ופתרון מלא, צעד אחר צעד'],
       ),
  # Shay, 2026-11-24: lesson 4 stopped at slide 19; what was left opens lesson 5
- dict(k=5, date='1.12.2026', rec_soon=True, h='מק״מ, אג״ח צמיתה ומח״מ',
+ dict(k=5, date='1.12.2026', rec='https://youtu.be/wzLw3pmVLmA', h='מק״מ, אג״ח צמיתה ומח״מ',
       learn=['תזכורת קצרה לשיעור 4', 'מק״מ, מלווה קצר מועד: ספירת ימים לפדיון, תשואה שנתית ב-RATE ומחיר ב-PV', 'אג״ח צמיתה (קונסול): השווי הוא הקופון חלקי התשואה',
              'מח״מ: המשמעות, רגישות המחיר לשינוי בריבית, והחישוב בטבלת תזרימים בארבעה שלבים', 'עצרנו אחרי המח״מ של אג״ח ל-10 שנים, שקף 26. ההמשך עבר לשיעור 6',
              'תרגול עצמי: תשע שאלות אמריקאיות עם גיליון קטן ופתרון מלא, לפי סדר הנושאים בקובץ התרגילים'],
       ),
  # Shay, 2026-12-01: lesson 5 stopped at slide 26; the rest of duration opens lesson 6, a draft until the meeting
- dict(k=6, date='8.12.2026', draft=True, h='מח״מ: מקרי קצה, ואג״ח צמודות',
-      learn=['המשך המח״מ: מח״מ כשהמחיר אינו 100', 'המח״מ של מק״מ ושל אג״ח צמיתה', 'בחירת אג״ח לפי צפי לריבית: מקצרים או מאריכים', 'אג״ח צמודות למדד ולדולר: יתווסף לפני המפגש'],
+ dict(k=6, date='8.12.2026', draft=True, h='מח״מ: מצבים שונים וקירוב לשינוי במחיר',
+      learn=['ממשיכים מהנקודה שבה עצרנו: מח״מ כשהמחיר אינו 100', 'מח״מ במצבים שונים: קופון חצי שנתי, אג״ח לשיעורין, תכונות ומקרי קצה', 'מח״מ של תיק, וחיסון פיננסי',
+             'המח״מ כקירוב לשיעור השינוי במחיר האג״ח כשהתשואה משתנה, ובחירת אג״ח לפי צפי לריבית', 'תרגול עצמי: שבע שאלות אמריקאיות עם גיליון קטן ופתרון מלא'],
+      hwx='ופרק 6א כולו: מח״מ, חישוב מספרי וחיסון פיננסי, 15 תרגילים ו-2 תרגילים בסגנון בחינה',
       ),
 ]
 
@@ -55,7 +57,8 @@ def card(L):
     SX = f', וגיליון Excel חי ליד כל שאלה ({n(NX)} גיליונות), עם בדיקה ומשוב' if NX else ''
     e = len(BK[k]['exams'])
     nums = re.sub(r'(\d+\.\d+)', lambda m: n(m.group(1)), BKSPAN(k))
-    L['hw'] = f'פרק {n(k)} בקובץ התרגילים: תרגילים {nums}' + ('' if not e else (', ותרגיל אחד בסגנון בחינה' if e == 1 else f', ו-{n(e)} תרגילים בסגנון בחינה'))
+    L['hw'] = f'פרק {n(k)} בקובץ התרגילים: {"תרגילים" if sum(len(i) for _, i in BK[k]["groups"]) > 1 else "תרגיל"} {nums}' + ('' if not e else (', ותרגיל אחד בסגנון בחינה' if e == 1 else f', ו-{n(e)} תרגילים בסגנון בחינה'))
+    if L.get('hwx'): L['hw'] += ', ' + re.sub(r'(\d+א?)', lambda m: n(m.group(1)), L['hwx'])
     L['hwnote'] = f'הקובץ כולל רק את התרגילים של שיעור {n(k)}, מסודרים לפי נושא. אין צורך לחפש תרגילים בפרקים אחרים.'
     # rec: one link, or a list of links when the recording is in parts (Shay, 2026-11-19: lesson 3 came in two halves)
     recs = L['rec'] if isinstance(L.get('rec'), list) else ([L['rec']] if L.get('rec') else [])

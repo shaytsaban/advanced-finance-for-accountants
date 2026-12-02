@@ -7,7 +7,7 @@ import copy, os, re, shutil, subprocess, sys, tempfile
 import fitz
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font
-from booklet_plan import RELAID, SHIFT, NEW, CH
+from booklet_plan import RELAID, SHIFT, NEW, CH, EXTRA
 H = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(H, '..'))
 SRC = os.path.join(H, 'src')
@@ -260,8 +260,8 @@ def build_pdf(kind):
     return src, body, toc, rng, first
 
 
-OLD_TITLES = {'5': 'תקופות חלקיות ותשואה לתקופת החזקה, מק״מ, אג״ח צמיתה ומשמעות המח״מ', '6': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן', '6א': 'מח״מ: חישוב מספרי וחיסון פיננסי',
-              '7': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '8': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '10': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
+OLD_TITLES = {'6א': 'מח״מ: חישוב מספרי וחיסון פיננסי', '7': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',
+              '8': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '9': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '11': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
 
 
 def pdfs():
@@ -273,6 +273,7 @@ def pdfs():
         # each built lesson: the cover and its chapter, numbered on its own
         for c in LESSON_FILES:
             d = fitz.open(); d.insert_pdf(src, from_page=0, to_page=0, links=False); d.insert_pdf(body, from_page=rng[c][0], to_page=rng[c][1] - 1)
+            for x in EXTRA.get(c, []): d.insert_pdf(body, from_page=rng[x][0], to_page=rng[x][1] - 1)
             footers(d)
             out = os.path.join(ROOT, 'lectures', f'lecture-{c}'); os.makedirs(out, exist_ok=True)
             d.save(os.path.join(out, f'{name}-{c}.pdf'), garbage=4, deflate=True)
@@ -384,7 +385,7 @@ def xlsx():
     for c in LESSON_FILES:
         one = load_workbook(out)
         for ws in list(one):
-            if ws.title != f'שיעור {c}': del one[ws.title]
+            if ws.title not in [f'שיעור {c}'] + [f'שיעור {x}' for x in EXTRA.get(c, [])]: del one[ws.title]
         one.save(os.path.join(ROOT, 'lectures', f'lecture-{c}', f'solutions-{c}.xlsx'))
     shutil.rmtree(d, True)
 
