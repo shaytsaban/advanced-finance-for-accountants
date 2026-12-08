@@ -116,6 +116,9 @@ table.xlp{width:auto;min-width:60%;font-size:10pt}.xlp td,.xlp th{text-align:cen
 .gl small{font-weight:400;color:var(--mut);direction:ltr;unicode-bidi:isolate;margin-right:1.5mm;font-size:9.6pt}
 .gl p{margin:0 0 .3mm}
 '''
+if LESSON >= 6:   # a cartoon card of the deck stays a small strip in the summary: the drawing beside its two captions
+    CSS += ('.meme{display:flex;align-items:center;gap:2.4mm;margin:1.2mm 0;break-inside:avoid;font-weight:700;color:var(--navy)}'
+            '.meme svg{width:13mm;height:13mm;flex:none;order:-1}.mm-t,.mm-b{background:#f6f2ea;border-radius:2mm;padding:.8mm 2.4mm}.memew{display:block}')
 parts = {}
 for s in SL:
     parts.setdefault(s['part'], []).append(s)
