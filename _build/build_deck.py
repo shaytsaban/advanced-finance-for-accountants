@@ -52,6 +52,10 @@ js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSO
 if LESSON >= 6:   # Shay, 2026-12-08: a term title may hold a number (״שלב 1״), so the drawer title is HTML; the taught decks keep their script as it was
     _a = "$('#dh').textContent=g.h"; assert js.count(_a) == 1; js = js.replace(_a, "$('#dh').innerHTML=g.h")
     js += '\n' + R('lab.js')   # a blank sheet for free practice beside every question, with tips, hints and skipping
+    # a negative result in a sheet is written in parentheses, as in the slides (and a result that rounds to zero carries no sign)
+    _a = "const t=x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−');return fd[1]==='pct'?t+'%':t;}"
+    assert js.count(_a) == 1
+    js = js.replace(_a, "const t0=Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});const t=fd[1]==='pct'?t0+'%':t0;return x<0&&/[1-9]/.test(t0)?'('+t+')':t;}")
 LABCSS = R('lab.css') if LESSON >= 6 else ''
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
