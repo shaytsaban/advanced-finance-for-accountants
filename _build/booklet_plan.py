@@ -19,14 +19,17 @@ RELAID = {
  # Shay, 2026-12-01: lesson 5 stopped at slide 26, after the duration table. Shay, 2026-12-02: lesson 6 is all duration.
  # Shay, 2026-12-08: the numbering ״6א.13״ was cumbersome. The old duration chapter (5א) is now cut exercise by exercise into chapter 6, numbered
  # 6.1 to 6.16, and grouped by the parts of lesson 6 in the order they are taught; inside each group from easy to hard. Keys: '5א.6', '5אE1'.
- 6: dict(title='מח״מ: חישוב במצבים שונים, בחירת אג״ח לפי צפי לריבית, מח״מ של תיק וחיסון פיננסי',
+ 6: dict(title='מח״מ: חישוב במצבים שונים, תכונות המח״מ, קירוב לשינוי במחיר ובחירת אג״ח לפי צפי לריבית',
          groups=[('מח״מ: הגדרה, נוסחה וקופון שנתי', ['5א.2', '5א.6']),
-                 ('מח״מ במצבים שונים: תשלום יחיד, קופון חצי שנתי, אג״ח לשיעורין', ['5א.1', '5א.8', '5א.9', '5א.11', '5א.13']),
-                 ('תכונות המח״מ, ובחירת אג״ח לפי צפי לריבית', ['5א.3', '5א.10', '4.12']),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
-                 ('מח״מ של תיק, וחיסון פיננסי', ['5א.4', '5א.7', '5א.5', '5א.12', '5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
+                 ('מח״מ במצבים שונים: תשלום יחיד, קופון חצי שנתי ורבעוני, אג״ח לשיעורין', ['5א.1', '5א.8', '5א.9', '5א.11', '5א.13']),
+                 ('תכונות המח״מ, ובחירת אג״ח לפי צפי לריבית', ['5א.3', '5א.10', '4.12'])], exams=[]),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
+ # Shay, 2026-12-08: lesson 6 stopped at slide 29, at the end of the approximation. Portfolio duration and immunization, with their exercises and the
+ # two duration exams (both are immunization questions), open lesson 7. Indexed bonds and the chapters after them move one lesson forward.
+ 7: dict(title='מח״מ של תיק וחיסון פיננסי',
+         groups=[('מח״מ של תיק, וחיסון פיננסי', ['5א.4', '5א.7', '5א.5', '5א.12', '5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
 }
 # the chapters after them keep their content and move one lesson forward: old label -> new label
-SHIFT = [('5', '7'), ('6', '8'), ('7', '9'), ('9', '11')]
+SHIFT = [('5', '8'), ('6', '9'), ('7', '10'), ('9', '12')]
 # a lesson whose homework also takes a whole moved chapter: lesson -> new labels of those chapters
 EXTRA = {}
 

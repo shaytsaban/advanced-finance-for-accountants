@@ -7,7 +7,7 @@ COURSE = 'מימון מתקדם לחשבונאים'
 INST = 'המכללה למנהל · מסלול חשבונאות'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 5}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 3}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 # Shay, 2026-11-03: lesson 1 ended before amortizing bonds. From that slide on, the content is lesson 2.
 LMETA = {
@@ -34,10 +34,17 @@ LMETA = {
          next_h='המשך המח״מ: מצבים שונים וקירוב לשינוי במחיר', next_t='ממשיכים במח״מ מהנקודה שבה עצרנו: מח״מ כשהמחיר אינו 100, קופון חצי שנתי, תיק וחיסון, ואיך המח״מ נותן קירוב לשיעור השינוי במחיר. לפני המפגש: תרגילי הבית של שיעור 5, פרק 5 בקובץ התרגילים.'),
  # Shay, 2026-12-01: lesson 5 stopped at slide 26. The rest of duration opens lesson 6.
  # Shay, 2026-12-08: lesson 6 is final (no draft label): a soft landing, a gradual recap of lesson 5 first, and every term a click.
- 6: dict(date='8.12.2026', h1=('מח״מ:', 'מצבים שונים, קירוב וחיסון'), title='מח״מ: מצבים שונים, קירוב וחיסון',
-         sub='פותחים בסיכום הדרגתי של שיעור 5: מה זה מח״מ, למה הוא משמש, ואיך מחשבים אותו בגיליון, שלב אחר שלב. אחר כך, צעד אחר צעד: מח״מ במצבים שונים, המח״מ כקירוב לשיעור השינוי במחיר, וחיסון פיננסי.', chip='שבע הדגמות בגיליון, שני תרגילי חזרה, שש שאלות, שלוש בדיקות ושבעה תרגילים אמריקאיים',
-         cover='סיכום הדרגתי של שיעור 5: שלושת הכלים, תרשים זרימה, למה צריך מח״מ, נקודת האיזון וארבעת השלבים, עם תרגילי חזרה על מק״מ, אג״ח צמיתה ומח״מ. מח״מ כשהמחיר אינו 100, קופון חצי שנתי, אג״ח לשיעורין, תכונות ומקרי קצה, המח״מ כקירוב לשיעור השינוי במחיר, מבוא לחיסון פיננסי, הבעיה בשלוש הדגמות קצרות בגיליון, מח״מ של תיק, המנוף ובדיקה שהחיסון עובד, ושבעה תרגילים אמריקאיים.',
-         next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 6, פרק 6 בקובץ התרגילים.')}[LESSON]
+ # Shay, 2026-12-08, after the lesson: it stopped at slide 29, at the end of the approximation. The deck now closes there with the question he added
+ # in Excel in class, a summary and practice on what was taught; portfolio duration and immunization open lesson 7.
+ 6: dict(date='8.12.2026', h1=('מח״מ:', 'מצבים שונים וקירוב לשינוי במחיר'), title='מח״מ: מצבים שונים וקירוב לשינוי במחיר',
+         sub='פותחים בסיכום הדרגתי של שיעור 5: מה זה מח״מ, למה הוא משמש, ואיך מחשבים אותו בגיליון, שלב אחר שלב. אחר כך, צעד אחר צעד: מח״מ במצבים שונים, והמח״מ כקירוב לשיעור השינוי במחיר.', chip='חמש שאלות, שתי בדיקות, הדגמות בגיליון ושמונה תרגילים אמריקאיים',
+         cover='סיכום הדרגתי של שיעור 5: שלושת הכלים, תרשים זרימה, למה צריך מח״מ, נקודת האיזון וארבעת השלבים, עם תרגילי חזרה על מק״מ, אג״ח צמיתה ומח״מ. מח״מ כשהמחיר אינו 100, קופון חצי שנתי, אג״ח לשיעורין בלוח סילוקין, תכונות ומקרי קצה, המח״מ כקירוב לשיעור השינוי במחיר ובחירת אג״ח לפי צפי לריבית. שאלה מסכמת מהשיעור: אג״ח לשיעורין עם קופון רבעוני. סיכום, ושמונה תרגילים אמריקאיים.',
+         next_h='מח״מ של תיק וחיסון פיננסי', next_t='ממשיכים מהנקודה שבה עצרנו: מח״מ של תיק וחיסון פיננסי, צעד אחר צעד, עם בדיקה שהחיסון עובד. לפני המפגש: תרגילי הבית של שיעור 6, פרק 6 בקובץ התרגילים.'),
+ # Shay, 2026-12-08: lesson 6 stopped at slide 29. Its immunization part is this lesson, after a short recap; indexed bonds move to lesson 8.
+ 7: dict(date='15.12.2026', draft=True, h1=('מח״מ של תיק', 'וחיסון פיננסי'), title='מח״מ של תיק וחיסון פיננסי',
+         sub='פותחים בחזרה קצרה על שיעור 6: מח״מ במצבים שונים, והקירוב לשינוי במחיר. אחר כך, צעד אחר צעד: מה זה חיסון פיננסי, הבעיה בשלוש הדגמות קצרות בגיליון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד.', chip='חזרה בגיליון, שתי שאלות, הדגמות בגיליון ושלושה תרגילים אמריקאיים',
+         cover='חזרה על שיעור 6 בגיליון: מח״מ, מח״מ מתואם וקירוב. מבוא לחיסון פיננסי: התחייבות, הנכסים שמולה והסיכון. הבעיה בשלוש הדגמות קצרות בגיליון, שתי הדרישות של חיסון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד, ושלושה תרגילים אמריקאיים.',
+         next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
 CUR = [None]       # current part number
@@ -534,5 +541,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6a.py']}[LESSON]:
+for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6h.py', 'content_l6a.py'], 7: ['content_l5h.py', 'content_l6h.py', 'content_l7a.py']}[LESSON]:
     exec(R(_f))

@@ -15,7 +15,8 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 FONTS = os.path.join(ROOT, '..', 'iit-build', 'fonts')
 FB, FR = os.path.join(FONTS, 'davidbd.ttf'), os.path.join(FONTS, 'david.ttf')
 FONT = {True: fitz.Font(fontfile=FB), False: fitz.Font(fontfile=FR)}
-LESSON_FILES = [1, 2, 3, 4, 5, 6]        # lessons that have a card on the site
+LESSON_FILES = [1, 2, 3, 4, 5, 6, 7]     # lessons that have a card on the site
+TAUGHT = 6                                # the last lesson taught: the chapters up to it follow what was taught; the next one follows the draft
 TOP, BOT = 72, 772              # the body of a page, between the running header and the page number
 OLD = sorted({OC(k) for k in NEW})   # chapters of the original that are cut into pieces, by label: '1' to '4', and '5א'
 HEB = re.compile(r'[֐-׿]')
@@ -206,7 +207,7 @@ def front(kind, toc, total):
             'table{border-collapse:collapse;width:100%}td{border-bottom:.6pt solid #999;padding:2.5pt 6pt;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap;width:22mm}td:last-child{width:12mm;text-align:left}'
             '.upd{font-size:11pt;color:#444;margin-top:6mm}'
             f'</style></head><body><h1>{what}: הנחיות ותוכן עניינים</h1>{inst}<h2>תוכן העניינים</h2><table>{rows}</table>'
-            f'<p class="upd">מהדורה מעודכנת לפי ההספק בשיעורים. שיעורים {N(1)} עד {N(max(LESSON_FILES))} מותאמים למה שנלמד בפועל; הפרקים שאחריהם יותאמו אחרי כל שיעור. סך הכל {N(total)} עמודים.</p></body></html>')
+            f'<p class="upd">מהדורה מעודכנת לפי ההספק בשיעורים. שיעורים {N(1)} עד {N(TAUGHT)} מותאמים למה שנלמד בפועל; הפרקים שאחריהם יותאמו אחרי כל שיעור. סך הכל {N(total)} עמודים.</p></body></html>')
     f = chrome_pdf(html, 'front'); assert len(f) == 1, 'the front page must fit one page'
     return f
 
@@ -261,8 +262,8 @@ def build_pdf(kind):
     return src, body, toc, rng, first
 
 
-OLD_TITLES = {'6א': 'מח״מ: חישוב מספרי וחיסון פיננסי', '7': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',
-              '8': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '9': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '11': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
+OLD_TITLES = {'8': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',   # by the new label (SHIFT)
+              '9': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '10': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '12': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
 
 
 def pdfs():
