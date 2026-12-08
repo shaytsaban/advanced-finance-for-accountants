@@ -16,16 +16,22 @@ RELAID = {
                  ('תשואה לתקופת החזקה (HPR)', ['3.7', '3.8', '3.16', '3.17', '4.8', '4.11', '4.15', '4.19'])], exams=['3E1', '3E2', '4E2']),
  5: dict(title='מק״מ, אג״ח צמיתה, ומח״מ ורגישות המחיר לריבית',
          groups=[('מק״מ', ['4.1', '4.3', '4.4', '4.6']), ('אג״ח צמיתה', ['4.2', '4.5', '4.7', '4.17']), ('מח״מ: המשמעות, הרגישות לריבית והחישוב', ['4.9', '4.10'])], exams=['4E1']),
- # Shay, 2026-12-01: lesson 5 stopped at slide 26, after the duration table. Shay, 2026-12-02: lesson 6 is all duration, so its chapter holds the
- # duration refresher of the old chapter 5 and the choice of bonds by an expected change in rates; the old duration chapter (5A) follows it as 6A,
- # and the old chapter 5, indexed bonds, moves to 7.
- 6: dict(title='מח״מ: בחירת אג״ח לפי צפי לריבית',
-         groups=[('מח״מ: בחירת אג״ח לפי צפי לריבית', ['4.12'])], exams=[]),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
+ # Shay, 2026-12-01: lesson 5 stopped at slide 26, after the duration table. Shay, 2026-12-02: lesson 6 is all duration.
+ # Shay, 2026-12-08: the numbering ״6א.13״ was cumbersome. The old duration chapter (5א) is now cut exercise by exercise into chapter 6, numbered
+ # 6.1 to 6.16, and grouped by the parts of lesson 6 in the order they are taught; inside each group from easy to hard. Keys: '5א.6', '5אE1'.
+ 6: dict(title='מח״מ: חישוב במצבים שונים, בחירת אג״ח לפי צפי לריבית, מח״מ של תיק וחיסון פיננסי',
+         groups=[('מח״מ: הגדרה, נוסחה וקופון שנתי', ['5א.2', '5א.6']),
+                 ('מח״מ במצבים שונים: תשלום יחיד, קופון חצי שנתי, אג״ח לשיעורין', ['5א.1', '5א.8', '5א.9', '5א.11', '5א.13']),
+                 ('תכונות המח״מ, ובחירת אג״ח לפי צפי לריבית', ['5א.3', '5א.10', '4.12']),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
+                 ('מח״מ של תיק, וחיסון פיננסי', ['5א.4', '5א.7', '5א.5', '5א.12', '5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
 }
 # the chapters after them keep their content and move one lesson forward: old label -> new label
-SHIFT = [('5א', '6א'), ('5', '7'), ('6', '8'), ('7', '9'), ('9', '11')]
+SHIFT = [('5', '7'), ('6', '8'), ('7', '9'), ('9', '11')]
 # a lesson whose homework also takes a whole moved chapter: lesson -> new labels of those chapters
-EXTRA = {6: ['6א']}
+EXTRA = {}
+
+import re
+OC = lambda key: re.match(r'\d+א?', key).group(0)   # the chapter of the original booklet that a key comes from: '4.12' -> '4', '5א.6' and '5אE1' -> '5א'
 
 NEW = {}        # old key -> new label ('2.5', or 'בחינה 1' inside its chapter) ; CH[old key] -> new chapter
 CH = {}

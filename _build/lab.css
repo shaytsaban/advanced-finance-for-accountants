@@ -1,0 +1,31 @@
+/* a blank sheet for free practice (lesson 6 on) */
+.labbtn{position:absolute;top:24px;left:56px;z-index:3;font:inherit;font-size:17px;font-weight:800;color:#14532d;background:#e6f6e1;border:2px solid #2e9e4f;border-radius:99px;padding:5px 16px;cursor:pointer;box-shadow:0 2px 0 #bfe3c6}
+.labbtn:hover,.labbtn:focus-visible{background:#2e9e4f;color:#fff;outline:none}
+.lab{position:absolute;inset:0;z-index:60;display:none;gap:14px;padding:14px 16px;background:#f7f3ea;direction:rtl;text-align:right}
+.lab.open{display:flex}
+.lab-side{width:500px;flex:none;display:flex;flex-direction:column;gap:8px;min-height:0}
+.lab-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:23px;color:#16213a}
+.lab-x{font:inherit;font-size:17px;font-weight:800;color:#fff;background:#1b2d55;border:0;border-radius:99px;padding:7px 16px;cursor:pointer}
+.lab-x:hover,.lab-x:focus-visible{background:#ff6a4d;outline:none}
+.lab-intro{font-size:16.5px;line-height:1.35;background:#fff7e0;border:1px solid #f0d58a;border-radius:12px;padding:8px 12px;color:#5c3b00}
+.lab-q{background:#fff;border-radius:12px;padding:8px 12px;font-size:17px;line-height:1.4;box-shadow:0 2px 0 #d9d2c3;max-height:132px;overflow:auto}
+.lab-q summary{font-weight:800;cursor:pointer;color:#1b2d55}.lab-q p{margin:4px 0}.lab-q ol{margin:2px 0;padding-inline-start:4px;list-style:none}
+.lab-prog{font-size:18px;color:#16213a;padding:2px 4px}
+.lab-st{list-style:none;margin:0;padding:0 0 0 4px;display:flex;flex-direction:column;gap:7px;overflow:auto;flex:1;min-height:0}
+.lab-s{background:#fff;border-radius:12px;padding:8px 10px;border-inline-start:8px solid #c9c2b2;box-shadow:0 2px 0 #d9d2c3}
+.lab-s.ok{border-inline-start-color:#2e9e4f;background:#f1faee}
+.lab-row{display:flex;align-items:flex-start;gap:8px}
+.lab-ck{flex:none;width:30px;height:30px;border-radius:50%;background:#1b2d55;color:#fff;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+.lab-s.ok .lab-ck{background:#2e9e4f}
+.lab-t{font-size:18px;line-height:1.3;color:#16213a;padding-top:3px}
+.lab-bt{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.lab-bt button{font:inherit;font-size:16px;font-weight:700;background:#eef1f8;color:#16213a;border:1px solid #b9c2d8;border-radius:9px;padding:4px 10px;cursor:pointer}
+.lab-bt button:hover,.lab-bt button:focus-visible{background:#1b2d55;color:#fff;outline:none}
+.lab-out:empty{display:none}.lab-out{margin-top:6px;font-size:17px;line-height:1.4}
+.lab-tip{background:#fff7e0;border-radius:9px;padding:6px 10px}.lab-hint{background:#ece8ff;border-radius:9px;padding:6px 10px}
+.lab-mask{font-style:normal;font-weight:700;color:#6d4df2;background:#ece8ff;border-radius:6px;padding:0 6px}
+.lab-f{display:inline-flex;gap:6px;margin:3px 0 3px 10px;align-items:center}.lab code{font-family:Consolas,"Courier New",monospace;font-size:16px;background:#fff;border:1px solid #c8c8c8;border-radius:5px;padding:0 5px;unicode-bidi:isolate}
+.lab-lbl{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin-top:4px}.lab-note{margin-top:4px;color:#3b2a8c}
+.lab-main{flex:1;min-width:0;background:#fff;border-radius:14px;padding:8px;box-shadow:0 2px 0 #d9d2c3;overflow:auto}
+.lab-sheet .xl-fb{margin-top:8px;font-size:17px}
+@media print{.labbtn,.lab{display:none!important}}

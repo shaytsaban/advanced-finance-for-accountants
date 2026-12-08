@@ -49,16 +49,20 @@ base = R('shell/base.css')
 tail = R('shell/tail.html')
 gj = json.dumps({k: {f: (TX(FXW(v)) if f != 'en' else v) for f, v in g.items()} for k, g in G.items()}, ensure_ascii=False)
 js = f'const COURSE={json.dumps(COURSE, ensure_ascii=False)};const LESSON={LESSON};\nconst G={gj};\n' + R('deck.js') + '\n' + R('xl.js') + '\n' + R('act.js')
+if LESSON >= 6:   # Shay, 2026-12-08: a term title may hold a number (״שלב 1״), so the drawer title is HTML; the taught decks keep their script as it was
+    _a = "$('#dh').textContent=g.h"; assert js.count(_a) == 1; js = js.replace(_a, "$('#dh').innerHTML=g.h")
+    js += '\n' + R('lab.js')   # a blank sheet for free practice beside every question, with tips, hints and skipping
+LABCSS = R('lab.css') if LESSON >= 6 else ''
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
-        + fonts + base + R('deck.css') + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
+        + fonts + base + R('deck.css') + LABCSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n').replace('¤', '$')
 for bad in ('—', '־', '–', '…'):
     assert bad not in html.replace(fonts, ''), 'forbidden character ' + bad
 out = os.path.join(H, '..', 'lectures', f'lecture-{LESSON}')
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'presentation.html'), 'w', encoding='utf8').write(html)
-css = fonts + base + R('deck.css')
+css = fonts + base + R('deck.css') + LABCSS
 used = set()
 for m in re.finditer(r'class="([^"]+)"', slides_html + tail + R('deck.js') + R('act.js')):
     for c in m.group(1).split():

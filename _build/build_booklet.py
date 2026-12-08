@@ -7,7 +7,7 @@ import copy, os, re, shutil, subprocess, sys, tempfile
 import fitz
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font
-from booklet_plan import RELAID, SHIFT, NEW, CH, EXTRA
+from booklet_plan import RELAID, SHIFT, NEW, CH, EXTRA, OC
 H = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(H, '..'))
 SRC = os.path.join(H, 'src')
@@ -17,7 +17,7 @@ FB, FR = os.path.join(FONTS, 'davidbd.ttf'), os.path.join(FONTS, 'david.ttf')
 FONT = {True: fitz.Font(fontfile=FB), False: fitz.Font(fontfile=FR)}
 LESSON_FILES = [1, 2, 3, 4, 5, 6]        # lessons that have a card on the site
 TOP, BOT = 72, 772              # the body of a page, between the running header and the page number
-OLD = sorted({int(k[0]) for k in NEW})   # chapters of the original that are cut into pieces
+OLD = sorted({OC(k) for k in NEW})   # chapters of the original that are cut into pieces, by label: '1' to '4', and '5א'
 HEB = re.compile(r'[֐-׿]')
 
 
@@ -57,9 +57,10 @@ def anchors(doc, ch, p0, p1):
         for b in sorted((b for b in doc[i].get_text('dict')['blocks'] if 'lines' in b), key=lambda b: b['bbox'][1]):
             t = ' '.join(s['text'] for l in b['lines'] for s in l['spans'])
             y = b['bbox'][1] - 7
-            m = re.match(r'\s*תרגיל\s*(\d)\.(\d+)', t)
-            if m and len(t) < 110 and int(m.group(1)) == ch:
-                out.append((f'{ch}.{m.group(2)}', i, y)); continue
+            # ״תרגיל 4.12״ in a numbered chapter; in chapter 5א the header reads ״תרגיל 5.א6״
+            m = re.match(r'\s*תרגיל\s*(\d)\.(א?)(\d+)', t)
+            if m and len(t) < 110 and m.group(1) + m.group(2) == ch:
+                out.append((f'{ch}.{m.group(3)}', i, y)); continue
             m = re.search(r'(\d)\s*תרגיל בסגנון בחינה', t)
             if m and 'לתוכן העניינים' in t:
                 out.append((f'{ch}E{m.group(1)}', i, y)); continue
@@ -224,7 +225,7 @@ def build_pdf(kind):
     src = fitz.open(os.path.join(SRC, 'afm-exercises.pdf' if kind == 'ex' else 'afm-solutions.pdf'))
     st, end = chapters(src)
     first = {lab: p for lab, p in st}; nxt = {st[i][0]: (st[i + 1][1] if i + 1 < len(st) else end) for i in range(len(st))}
-    A = {c: anchors(src, c, first[str(c)], nxt[str(c)] - 1) for c in OLD}
+    A = {c: anchors(src, c, first[c], nxt[c] - 1) for c in OLD}
     prepare(src, first, nxt)
     W, Hh = src[0].rect.width, src[0].rect.height
     ban = banners(kind)
@@ -243,8 +244,8 @@ def build_pdf(kind):
         y = TOP + 2 + bh
         keys = [k for _, it in P['groups'] for k in it] + P['exams']
         for key in keys:
-            oc = int(key[0])
-            for n_piece, (p, a, b) in enumerate(pieces(src, A[oc], key, nxt[str(oc)])):
+            oc = OC(key)
+            for n_piece, (p, a, b) in enumerate(pieces(src, A[oc], key, nxt[oc])):
                 h = b - a
                 if y + h > BOT:
                     page = newpage(); y = TOP + 4
@@ -272,7 +273,8 @@ def pdfs():
         full = fitz.open(); full.insert_pdf(src, from_page=0, to_page=0, links=False); full.insert_pdf(fr); full.insert_pdf(body)
         # each built lesson: the cover and its chapter, numbered on its own
         for c in LESSON_FILES:
-            d = fitz.open(); d.insert_pdf(src, from_page=0, to_page=0, links=False); d.insert_pdf(body, from_page=rng[c][0], to_page=rng[c][1] - 1)
+            d = fitz.open(); d.insert_pdf(src, from_page=0, to_page=0, links=False)
+            d.insert_pdf(body, from_page=rng[c][0], to_page=rng[c][1] - 1)
             for x in EXTRA.get(c, []): d.insert_pdf(body, from_page=rng[x][0], to_page=rng[x][1] - 1)
             footers(d)
             out = os.path.join(ROOT, 'lectures', f'lecture-{c}'); os.makedirs(out, exist_ok=True)
@@ -302,12 +304,12 @@ def xlsx():
         for r in range(1, ws0.max_row + 1):
             v = ws0.cell(r, 1).value
             if isinstance(v, str):
-                m = re.match(r'תרגיל (\d\.\d+)\s+\|', v) or re.match(r'תרגיל בסגנון בחינה (\d)\s+\|', v)
+                m = re.match(r'תרגיל (\d+א?\.\d+)\s+\|', v) or re.match(r'תרגיל בסגנון בחינה (\d)\s+\|', v)
                 if m: st[m.group(1) if '.' in m.group(1) else f'{c}E{m.group(1)}'] = r
         starts[c] = st; order[c] = sorted(st, key=st.get)
         for k in st: titles[k] = re.split(r'\s+\|\s+', ws0.cell(st[k], 1).value, maxsplit=1)[1]
     def block(key):
-        c = int(key[0]); ws0 = W0[f'שיעור {c}']; a = starts[c][key]; i = order[c].index(key)
+        c = OC(key); ws0 = W0[f'שיעור {c}']; a = starts[c][key]; i = order[c].index(key)
         b = starts[c][order[c][i + 1]] if i + 1 < len(order[c]) else ws0.max_row + 1
         while b - 1 > a and all(v.value is None for v in ws0[b - 1]): b -= 1
         return c, a, b

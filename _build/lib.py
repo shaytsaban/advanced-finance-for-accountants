@@ -106,12 +106,13 @@ def link_terms(body):
         if depth <= 0 and not interm and t:
             for ab, k in AUTO:
                 if k in seen: continue
-                rx = re.compile(r'(?<![A-Za-z])' + ab + r'(?![A-Za-z])')
+                heb = bool(HEB.search(ab))   # a Hebrew phrase (lesson 6 on): whole word, with its prefix letters inside the link
+                rx = re.compile(r'(?<![\u05d0-\u05ea\u05f4])[\u05d5\u05d1\u05d4\u05dc\u05de\u05db\u05e9]{0,2}' + ab + r'(?![\u05d0-\u05ea\u05f4])') if heb else re.compile(r'(?<![A-Za-z])' + ab + r'(?![A-Za-z])')
                 pieces = re.split(r'(<span class="term"[^>]*>[^<]*</span>)', t)
                 for x, pc in enumerate(pieces):
                     # never inside a term that this loop has just wrapped
                     if not pc.startswith('<') and rx.search(pc):
-                        pieces[x] = rx.sub(f'<span class="term" data-t="{k}">{ab}</span>', pc, count=1); seen.add(k); break
+                        pieces[x] = rx.sub((lambda m: f'<span class="term" data-t="{k}">{m.group(0)}</span>') if heb else f'<span class="term" data-t="{k}">{ab}</span>', pc, count=1); seen.add(k); break
                 t = ''.join(pieces)
         out.append(t)
     return ''.join(out)
