@@ -598,6 +598,6 @@ MCX('x-6', 'תרגול עצמי 8: קירוב כשהתשואה יורדת', 'ת�
 
 # the homework: chapter 6 of the exercise file, only the topics taught (Shay, 2026-12-08: the lesson reached slide 29; portfolio duration
 # and immunization, with their exercises, moved to lesson 7)
-HWSLIDE(6, ['חלק 1', 'חלק 2, ושאלה 5', 'חלקים 2 ו-3'], extra=['מי שלא סיים את תרגילי הבית של שיעור 5, מסיים אותם קודם.'])
+HWSLIDE(6, ['חלק 1', 'חלק 2, ושאלה 5', 'חלקים 2 ו-3', 'חלק 3, ושאלה 5'], extra=['מי שלא סיים את תרגילי הבית של שיעור 5, מסיים אותם קודם.'])
 
 SL.append(dict(id='s-end', title='סיום', kind='end', part=None, h='', body='', cls='', kick=None))

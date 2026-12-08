@@ -6,8 +6,9 @@
 import copy, os, re, shutil, subprocess, sys, tempfile
 import fitz
 from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Font
+from openpyxl.styles import Alignment, Font
 from booklet_plan import RELAID, SHIFT, NEW, CH, EXTRA, OC
+from booklet_new import NEWX, render, word_span
 H = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(H, '..'))
 SRC = os.path.join(H, 'src')
@@ -18,7 +19,7 @@ FONT = {True: fitz.Font(fontfile=FB), False: fitz.Font(fontfile=FR)}
 LESSON_FILES = [1, 2, 3, 4, 5, 6, 7]     # lessons that have a card on the site
 TAUGHT = 6                                # the last lesson taught: the chapters up to it follow what was taught; the next one follows the draft
 TOP, BOT = 72, 772              # the body of a page, between the running header and the page number
-OLD = sorted({OC(k) for k in NEW})   # chapters of the original that are cut into pieces, by label: '1' to '4', and '5א'
+OLD = sorted({OC(k) for k in NEW})   # chapters of the original that are cut into pieces, by label: '1' to '4', and '5א'; 'N' = the new exercises
 HEB = re.compile(r'[֐-׿]')
 
 
@@ -226,7 +227,8 @@ def build_pdf(kind):
     src = fitz.open(os.path.join(SRC, 'afm-exercises.pdf' if kind == 'ex' else 'afm-solutions.pdf'))
     st, end = chapters(src)
     first = {lab: p for lab, p in st}; nxt = {st[i][0]: (st[i + 1][1] if i + 1 < len(st) else end) for i in range(len(st))}
-    A = {c: anchors(src, c, first[c], nxt[c] - 1) for c in OLD}
+    A = {c: anchors(src, c, first[c], nxt[c] - 1) for c in OLD if c != 'N'}
+    made = []   # the rendered new exercises, kept open while their pages are placed
     prepare(src, first, nxt)
     W, Hh = src[0].rect.width, src[0].rect.height
     ban = banners(kind)
@@ -246,11 +248,18 @@ def build_pdf(kind):
         keys = [k for _, it in P['groups'] for k in it] + P['exams']
         for key in keys:
             oc = OC(key)
-            for n_piece, (p, a, b) in enumerate(pieces(src, A[oc], key, nxt[oc])):
+            if oc == 'N':   # a new exercise: rendered in the booklet's layout, its number drawn at the left of ״תרגיל״ like a renumbered header
+                nd = render(key, kind); made.append(nd)
+                sp = word_span(nd[0]); put(nd[0], sp['bbox'][0] - 3.2, sp['origin'][1], NEW[key], 12.5)
+                segs = [(nd, p, TOP - 2, content_bottom(nd[p], TOP - 2, BOT)) for p in range(nd.page_count)]
+                segs = [x for x in segs if x[3]]
+            else:
+                segs = [(src, p, a, b) for p, a, b in pieces(src, A[oc], key, nxt[oc])]
+            for n_piece, (doc, p, a, b) in enumerate(segs):
                 h = b - a
                 if y + h > BOT:
                     page = newpage(); y = TOP + 4
-                page.show_pdf_page(fitz.Rect(0, y, W, y + h), src, p, clip=fitz.Rect(0, a, W, b))
+                page.show_pdf_page(fitz.Rect(0, y, W, y + h), doc, p, clip=fitz.Rect(0, a, W, b))
                 y += h + 6
             y += 6; count += 1
         rng[c] = (p0, body.page_count)
@@ -297,15 +306,68 @@ def pdfs():
 REFS = re.compile(r'("[^"]*")|(\$?)([A-Z]{1,2})(\$?)(\d+)(?![\d(A-Za-z])')
 
 
+def new_sheet(W0):
+    """The solution blocks of the new exercises (booklet_new.py), on a sheet of their own in the source workbook, styled like the block of 5א.6.
+    Returns the result cells to check after the recalculation: (key, label, coordinate, expected value)."""
+    t = W0['שיעור 5א']
+    a = next(r for r in range(1, t.max_row + 1) if str(t.cell(r, 1).value or '').startswith('תרגיל 5א.6 '))
+    T = dict(hdr=t.cell(a, 1), text=t.cell(a + 1, 1), step=t.cell(a + 2, 1), label=t.cell(a + 3, 1), inp=t.cell(a + 3, 4), form=t.cell(a + 5, 4), note=t.cell(a + 5, 5),
+             th=t.cell(a + 8, 2), tl=t.cell(a + 9, 2), td=t.cell(a + 9, 3), tlb=t.cell(a + 14, 2), tdb=t.cell(a + 14, 3), res=t.cell(a + 15, 4), mis=t.cell(a + 16, 1), ans=t.cell(a + 17, 1))
+    assert T['hdr'].fill.fgColor.rgb == 'FFFCE4D6' and T['res'].fill.fgColor.rgb == 'FFFFFF00' and str(T['ans'].value).startswith('התשובה') and T['th'].value == 'עיתוי t', 'the template block moved'
+    FMT = {'num': '#,##0.00;(#,##0.00)', 'pct': '0.00%;(0.00%)', 'num4': '0.0000;(0.0000)'}   # negatives in parentheses
+    ws = W0.create_sheet('שיעור N'); ws.sheet_view.rightToLeft = True
+    for k, dim in t.column_dimensions.items(): ws.column_dimensions[k].width = dim.width
+    def put_cell(r, col, v, tpl, fmt=None, merge=None):
+        c = ws.cell(r, col, v)
+        c.font, c.fill, c.border, c.alignment = copy.copy(tpl.font), copy.copy(tpl.fill), copy.copy(tpl.border), copy.copy(tpl.alignment)
+        c.number_format = fmt or tpl.number_format
+        if merge: ws.merge_cells(start_row=r, start_column=col, end_row=r, end_column=merge)
+        return c
+    r, checks = 1, []
+    for key, X in NEWX.items():
+        a0 = r
+        put_cell(r, 1, f'תרגיל {key}  |  {X["title"]}', T['hdr'], merge=10); ws.row_dimensions[r].height = 19.5
+        sub = lambda v: re.sub(r'\{(\d+)\}', lambda m: str(a0 + 1 + int(m.group(1))), v) if isinstance(v, str) else v
+        for k, row in enumerate(X['rows']):
+            r = a0 + 1 + k
+            if len(row) == 1:
+                kind = 'step' if row[0].startswith('שלב') else 'mis' if row[0].startswith('מסיחים') else 'ans' if row[0].startswith('התשובה') else 'text'
+                c = put_cell(r, 1, row[0], T[kind], merge=10)
+                long = len(row[0]) > 100
+                if long: c.alignment = Alignment(horizontal='right', vertical='top', wrap_text=True)
+                ws.row_dimensions[r].height = (15 if kind == 'mis' else 16.5) * (2 if long else 1)
+            elif row[-1] in ('hdr', 'row'):
+                _, b, cc, dd, how = row
+                if how == 'hdr':
+                    for col, v in ((2, b), (3, cc), (4, dd)): put_cell(r, col, v, T['th'])
+                    ws.row_dimensions[r].height = 33
+                else:
+                    bold = b == 'ערך מהוון'
+                    put_cell(r, 2, sub(b), T['tlb' if bold else 'tl'], 'General')
+                    for col, v in ((3, cc), (4, dd)): put_cell(r, col, sub(v), T['tdb' if bold else 'td'], FMT['num'])
+                    ws.row_dimensions[r].height = 15.75
+            else:
+                label, v, fmt = row[:3]; note = row[3] if len(row) > 3 else None; want = row[4] if len(row) > 4 else None
+                put_cell(r, 1, label, T['label'], merge=3)
+                put_cell(r, 4, sub(v), T['res'] if want is not None else T['form'] if isinstance(v, str) else T['inp'], FMT[fmt])
+                if note: put_cell(r, 5, note, T['note'], merge=10)
+                ws.row_dimensions[r].height = 16.5
+                if want is not None: checks.append((key, label, f'D{r}', want))
+        r += 2
+    return checks
+
+
 def xlsx():
     W0 = load_workbook(os.path.join(SRC, 'afm-solutions.xlsx'))
+    checks = new_sheet(W0)
+    src0 = os.path.join(tempfile.mkdtemp(dir=os.environ.get('TMPDIR')), 'afm-solutions.xlsx'); W0.save(src0)   # the source with the new sheet: the reference for the check
     starts, order, titles = {}, {}, {}
     for c in OLD:
         ws0 = W0[f'שיעור {c}']; st = {}
         for r in range(1, ws0.max_row + 1):
             v = ws0.cell(r, 1).value
             if isinstance(v, str):
-                m = re.match(r'תרגיל (\d+א?\.\d+)\s+\|', v) or re.match(r'תרגיל בסגנון בחינה (\d)\s+\|', v)
+                m = re.match(r'תרגיל (N?\d+א?\.\d+)\s+\|', v) or re.match(r'תרגיל בסגנון בחינה (\d)\s+\|', v)
                 if m: st[m.group(1) if '.' in m.group(1) else f'{c}E{m.group(1)}'] = r
         starts[c] = st; order[c] = sorted(st, key=st.get)
         for k in st: titles[k] = re.split(r'\s+\|\s+', ws0.cell(st[k], 1).value, maxsplit=1)[1]
@@ -377,13 +439,18 @@ def xlsx():
         except subprocess.TimeoutExpired: pr.kill(); raise SystemExit('LibreOffice did not finish')
         return os.path.join(d, os.path.basename(f))
     rn = recalc(out); os.rename(rn, os.path.join(d, 'new.xlsx'))
-    V = load_workbook(os.path.join(d, 'new.xlsx'), data_only=True); V0 = load_workbook(recalc(os.path.join(SRC, 'afm-solutions.xlsx')), data_only=True)
+    V = load_workbook(os.path.join(d, 'new.xlsx'), data_only=True); V0 = load_workbook(recalc(src0), data_only=True)
     same = lambda p, q: p == q or (isinstance(p, (int, float)) and isinstance(q, (int, float)) and abs(p - q) < 1e-9 * max(1, abs(p)))
     bad = [(s0, a, s1, b, V0[s0][a].value, V[s1][b].value) for s0, a, s1, b in mapping if not same(V0[s0][a].value, V[s1][b].value)]
     errs = [(ws.title, x.coordinate) for ws in V for row in ws.iter_rows() for x in row if isinstance(x.value, str) and x.value.startswith('#')]
     n0 = sum(1 for ws in W0 for row in ws.iter_rows() for x in row if isinstance(x.value, str) and x.value.startswith('='))
     print('workbook sheets', wb.sheetnames, 'formulas', len(mapping), 'of', n0, 'mismatch', bad[:4], 'errors', errs[:4])
     assert not bad and not errs and len(mapping) == n0
+    for key, label, coord, want in checks:   # the results of the new exercises, as the solutions state them
+        got = V0['שיעור N'][coord].value
+        assert isinstance(got, (int, float)) and round(got, 4) == want, (key, label, got, want)
+    print('new exercises checked', [(k, l, round(V0['שיעור N'][c].value, 4)) for k, l, c, _ in checks])
+    shutil.rmtree(os.path.dirname(src0), True)
     shutil.copy(os.path.join(d, 'new.xlsx'), out)
     for c in LESSON_FILES:
         one = load_workbook(out)

@@ -22,7 +22,10 @@ RELAID = {
  6: dict(title='מח״מ: חישוב במצבים שונים, תכונות המח״מ, קירוב לשינוי במחיר ובחירת אג״ח לפי צפי לריבית',
          groups=[('מח״מ: הגדרה, נוסחה וקופון שנתי', ['5א.2', '5א.6']),
                  ('מח״מ במצבים שונים: תשלום יחיד, קופון חצי שנתי ורבעוני, אג״ח לשיעורין', ['5א.1', '5א.8', '5א.9', '5א.11', '5א.13']),
-                 ('תכונות המח״מ, ובחירת אג״ח לפי צפי לריבית', ['5א.3', '5א.10', '4.12'])], exams=[]),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
+                 ('תכונות המח״מ, ובחירת אג״ח לפי צפי לריבית', ['5א.3', '5א.10', '4.12']),   # 5.2, the duration refresher, stays at the head of the indexed-bonds chapter
+                 # Shay, 2026-12-08: the approximation by the adjusted duration was taught and the original booklet has no exercise on it:
+                 # three new exercises, written in its layout (booklet_new.py)
+                 ('מח״מ מתואם וקירוב לשינוי במחיר', ['N6.1', 'N6.2', 'N6.3'])], exams=[]),
  # Shay, 2026-12-08: lesson 6 stopped at slide 29, at the end of the approximation. Portfolio duration and immunization, with their exercises and the
  # two duration exams (both are immunization questions), open lesson 7. Indexed bonds and the chapters after them move one lesson forward.
  7: dict(title='מח״מ של תיק וחיסון פיננסי',
@@ -34,7 +37,7 @@ SHIFT = [('5', '8'), ('6', '9'), ('7', '10'), ('9', '12')]
 EXTRA = {}
 
 import re
-OC = lambda key: re.match(r'\d+א?', key).group(0)   # the chapter of the original booklet that a key comes from: '4.12' -> '4', '5א.6' and '5אE1' -> '5א'
+OC = lambda key: re.match(r'N|\d+א?', key).group(0)   # the chapter of the original booklet that a key comes from: '4.12' -> '4', '5א.6' and '5אE1' -> '5א'; 'N' = new (booklet_new.py)
 
 NEW = {}        # old key -> new label ('2.5', or 'בחינה 1' inside its chapter) ; CH[old key] -> new chapter
 CH = {}
