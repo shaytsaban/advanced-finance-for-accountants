@@ -1,0 +1,9 @@
+.lab8 .l8svg{padding:6px 14px 2px}.lab8 .ful{fill:#ff6a4d;transition:none}.lab8.found .ful{fill:#2e9e4f}.lab8.found .tgt{stroke:#2e9e4f}
+.lab8 .l8row{display:flex;gap:16px;margin-top:12px}.lab8 .l8row>.card{flex:1;padding:12px 18px}
+.lab8 .l8amt{font-size:21px;font-weight:700;margin:0 0 6px}.lab8 .l8amt b{color:#3b2a8c}.lab8 .l8amt b.yy{color:#0b6e65}
+.lab8 input[type=range]{width:100%;accent-color:#6d4df2;height:26px;margin:4px 0 8px;direction:ltr}
+.lab8 .l8btn{display:flex;gap:8px;flex-wrap:wrap}.lab8 .l8btn button{font:inherit;font-size:18px;font-weight:700;border:2px solid #c9d2ea;background:#fff;border-radius:99px;padding:3px 14px;cursor:pointer}
+.lab8 .l8btn button:hover{border-color:#6d4df2}
+.lab8 table.l8t{border-collapse:collapse;width:100%;font-size:20px}.lab8 table.l8t th,.lab8 table.l8t td{border-bottom:1.5px solid #e3e8f4;padding:4px 8px;text-align:center}
+.lab8 table.l8t th:first-child,.lab8 table.l8t td:first-child{text-align:right}.lab8 td.ok{background:#e6f6e1;color:#14532d;font-weight:800}.lab8 td.bad{background:#fde4e1;color:#9b1c1c;font-weight:800}
+.lab8 .l8msg{margin-top:8px;font-size:19px;font-weight:700;color:#7a1d1d;min-height:54px}.lab8.found .l8msg{color:#14532d}

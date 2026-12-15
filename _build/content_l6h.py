@@ -71,9 +71,13 @@ AUTO.extend([('מח״מ מתואם', 'mdur'), ('מח״מ של תיק', 'pdur'), 
 _S0 = S
 
 
+# the term the top-line link opens, and its words. Lesson 8 points each slide at what that slide uses (״שכחתם?״); lessons 6 and 7 keep this default
+REMIND = ('dur', 'תזכורת: מה זה מח״מ?')
+
+
 def S(sid, title, h, body, kick=None, cls='', kind='slide'):
     """Every slide of this lesson carries, in its top line, a link that says what duration is and what it serves."""
-    if kick and MODE == 'deck': kick += ' · [[dur|תזכורת: מה זה מח״מ?]]'
+    if kick and MODE == 'deck': kick += f' · [[{REMIND[0]}|{REMIND[1]}]]'
     _S0(sid, title, h, body, kick, cls, kind)
 
 
