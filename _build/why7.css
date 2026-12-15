@@ -1,0 +1,12 @@
+.why7{border-right:6px solid #6d4df2;background:#f6f3ff;padding:5px 12px;margin:0;max-height:180px;overflow:auto}
+.why7 .wh{display:block;color:#4f33c9;font-size:17.5px}
+.why7.on .wh{display:none}
+.why7 .wt{font-size:17.5px;line-height:1.42}
+.why7 .wt:empty{display:none}
+.why7 .wt p{margin:2px 0}
+.why7 .wa{color:#4f33c9;font-weight:700;font-size:17px}
+.why7 .wv{color:#1b2d55}
+.why7 .wn{background:#fff;border-radius:8px;padding:3px 8px}
+.why7 .wf{color:#4a5368;font-size:17px}
+.why7 .wf code{font-size:16.5px}
+.why7.pulse{animation:why7p .5s ease-out}@keyframes why7p{0%{box-shadow:0 0 0 0 rgba(109,77,242,.45)}100%{box-shadow:0 0 0 12px rgba(109,77,242,0)}}

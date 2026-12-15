@@ -43,8 +43,8 @@ LMETA = {
  # Shay, 2026-12-08: lesson 6 stopped at slide 29. Its immunization part is this lesson, after a short recap; indexed bonds move to lesson 8.
  # Shay, 2026-12-15: the recording of lesson 6 shows its properties and edge-case slides skipped, and the formula, chart and recipe only flashed: they open this lesson
  7: dict(date='15.12.2026', draft=True, h1=('תכונות המח״מ', 'וחיסון פיננסי'), title='תכונות המח״מ, מח״מ של תיק וחיסון פיננסי',
-         sub='פותחים בחזרה קצרה על שיעור 6, ומשלימים את הקירוב: הנוסחה, המתכון והתרשים. אחר כך תכונות המח״מ, קודם בגיליון ורק אחר כך הכלל. ומשם, צעד אחר צעד: מה זה חיסון פיננסי, הבעיה בשלוש הדגמות קצרות בגיליון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד.', chip='חזרה בגיליון, שתי שאלות, שלוש בדיקות, הדגמות בגיליון וארבעה תרגילים אמריקאיים',
-         cover='חזרה על שיעור 6 בגיליון: מח״מ, מח״מ מתואם וקירוב, הנוסחה סימן אחר סימן, המתכון ותרשים של הקירוב מול המחיר בפועל. תכונות המח״מ: קופון ותשואה בהדגמה בגיליון, הכלל, ומקרי קצה: מק״מ ואג״ח צמיתה. מבוא לחיסון פיננסי: התחייבות, הנכסים שמולה והסיכון. הבעיה בשלוש הדגמות קצרות בגיליון, שתי הדרישות של חיסון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד, וארבעה תרגילים אמריקאיים.',
+         sub='תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו. כך משלימים את הקירוב, את תכונות המח״מ ואת מקרי הקצה. ומשם, צעד אחר צעד: מה זה חיסון פיננסי, הבעיה בשלוש הדגמות קצרות בגיליון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד.', chip='שמונה תרגולים באקסל, הדגמות חיסון בגיליון, שתי שאלות וארבעה תרגילים אמריקאיים',
+         cover='הקירוב: הנוסחה בשקף אחד, שלושה תרגולים באקסל (התשואה עולה, התשואה יורדת, שינוי קטן מול גדול), ומה למדנו. תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים. מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים. בכל גיליון, לחיצה על תא מציגה בצד את ההסבר שלו. מבוא לחיסון פיננסי: התחייבות, הנכסים שמולה והסיכון. הבעיה בשלוש הדגמות קצרות בגיליון, שתי הדרישות של חיסון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד, וארבעה תרגילים אמריקאיים.',
          next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -332,8 +332,16 @@ def _auto_steps(data, sol, head, fmt):
     return out
 
 
+def _wtx(t):
+    """A cell note: prose markup everywhere except the {B7} places, which the page fills with the live value of that cell."""
+    return ''.join(x if re.fullmatch(r'\{[A-Z]+\d+\}', x) else TX(FXW(x)) for x in re.split(r'(\{[A-Z]+\d+\})', t))
+
+
+WHYBOX = '<div class="card why7"><b class="wh">לחצו על תא בגיליון, וכאן יופיע ההסבר שלו</b><div class="wt"></div></div>'
+
+
 def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None, remind=None, partial=None, chart=None, values=False, done='', extra='',
-            fmt=None, traps=None, allow=None, r0=1, maxh=None, tol=None, need=None, needMsg=None, xname=None, xtitle=None, steps=None, side=False, title='', signMsg=None, qtext=None, build=None, recap=None):
+            fmt=None, traps=None, allow=None, r0=1, maxh=None, tol=None, need=None, needMsg=None, xname=None, xtitle=None, steps=None, side=False, title='', signMsg=None, qtext=None, build=None, recap=None, why=None):
     """The live sheet itself. side=True: the sheet sits beside a question, and its feedback goes under the question (an element .xfb)."""
     fmt = fmt or {}
     # Shay, 2026-11-03: the sheet holds no number of the solution. Every number of the question (and every period number) is typed by the student,
@@ -418,6 +426,8 @@ def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None
     if need: cfgd['need'] = need; cfgd['needMsg'] = needMsg or ''
     if recap and steps:
         cfgd['recapK'] = len(steps) - n_user + recap['k']; cfgd['recapNote'] = TX(FXW(recap['note']))
+    if why:   # lesson 7 on: cell -> (what, calc), shown beside the sheet when the cell is clicked (why7.js)
+        cfgd['why'] = {c: [_wtx(w[0]), _wtx(w[1]) if len(w) > 1 else ''] for c, w in why.items()}
     if steps: cfgd['steps'] = [dict(cells=st['cells'], note=TX(FXW(st['note'])), **({'sel': st['sel']} if st.get('sel') else {}), **({'sel2': st['sel2']} if st.get('sel2') else {})) for st in steps]
     sv = ''
     if chart:
@@ -482,7 +492,8 @@ def QX(sid, tag, title, stem, task, data, sol, widths, head, note=None, qmc='', 
     qmc = box + qmc
     ch = cfgd.get('chart')
     sv = f'<svg class="xlc" viewBox="0 0 {ch.get("W", 470)} {ch.get("H", 330)}" role="img" aria-label="תרשים"></svg>' if ch else ''
-    S(sid, head_t, head_t, f'<div class="act xlq qx" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr"><div class="card qstem">{stem_html}</div>{qmc}{sv}{notes}</div><div class="xw">{inner}<div class="xfb"></div></div></div>',
+    wb = WHYBOX if LESSON >= 7 else ''
+    S(sid, head_t, head_t, f'<div class="act xlq qx" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr"><div class="card qstem">{stem_html}</div>{qmc}{sv}{wb}{notes}</div><div class="xw">{inner}<div class="xfb"></div></div></div>',
       kick=f'חלק {CUR[0]} · {kicktag or tag or "שאלה ואקסל"}', cls='qslide')
 
 
@@ -493,7 +504,8 @@ def MCX(sid, title, h, item, task, data, sol, widths, head, **kw):
     if MODE == 'pdf':
         S(sid, title, h, item + r); return
     cfgd, inner = r
-    S(sid, title, h, f'<div class="act xlq qx" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr">{item}</div><div class="xw">{inner}<div class="xfb"></div></div></div>', kick=f'חלק {CUR[0]} · שאלה ואקסל', cls='qslide')
+    wb = WHYBOX if LESSON >= 7 else ''
+    S(sid, title, h, f'<div class="act xlq qx" id="{sid}-x" data-cfg="{_cfg(cfgd)}"><div class="qr">{item}{wb}</div><div class="xw">{inner}<div class="xfb"></div></div></div>', kick=f'חלק {CUR[0]} · שאלה ואקסל', cls='qslide')
 
 
 def _repr_targets(sol):
