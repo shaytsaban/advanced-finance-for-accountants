@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 n = lambda s: f'<span class="n">{s}</span>'
 UP = [(2, 'אג״ח לשיעורין, ומחיר לפי תאריכים, לפני ואחרי קופון'), (3, 'חילוץ תשואה לפדיון ותשואה לתקופת החזקה'), (4, 'מלווה קצר מועד (מק״מ), אג״ח צמיתה ומשמעות משך החיים הממוצע (מח״מ)'), (5, 'אג״ח צמודות למדד ולדולר'), (6, 'תמחור מניות: מודל הדיבידנדים, תשואת דיבידנד ומכפיל רווח'), (7, 'תמחור מניות: הזדמנויות צמיחה, מכפיל ענפי ודיבידנד רבעוני'), (8, 'מחיר ההון של החברה: ביטא ומחיר הון ממוצע משוקלל'), ('9 ו-10', 'מינוף פיננסי: מודיליאני ומילר, בלי מסים ועם מסים'), (11, 'חכירה לעומת רכישה')]
 UP = UP[1:]   # lesson 2 has its card
-UP = [((n + 3) if isinstance(n, int) else '12 ו-13', t) for n, t in UP[2:]]   # lessons 3 to 7 have cards; duration took three lessons (Shay, 2026-12-08: immunization moved to lesson 7), so the rest move three forward
+UP = [((n + 4) if isinstance(n, int) else '13 ו-14', t) for n, t in UP[2:]]   # lessons 3 to 8 have cards; duration took four lessons (Shay, 2026-12-15: immunization moved to lesson 8), so the rest move four forward
 ups = ''.join(f'<li><span class="un">{n(i if isinstance(i, int) else i.replace(" ו-", "-"))}</span><span>{t}</span><em>בקרוב</em></li>' for i, t in UP)
 # Shay, 2026-11-03: lesson 1 ended before amortizing bonds; they open lesson 2. Homework is cut from chapter 1 by what each lesson taught.
 LESSONS = [
@@ -43,13 +43,28 @@ LESSONS = [
  # Shay, 2026-12-08: what was left of lesson 6, portfolio duration and immunization, is lesson 7 (a draft until it is taught)
  # Shay, 2026-12-15: the recording of lesson 6 shows the properties and edge cases skipped, and the formula, chart and recipe only flashed: they open lesson 7,
  # as rounds of idea, practice in Excel and what we learned (״אתה מציג מושג, מבהיר אותו בשקף אחד, עובר ישירות לתרגול, ואז מראה מה למדנו מהתהליך״)
- dict(k=7, date='15.12.2026', draft=True, h='תכונות המח״מ, מח״מ של תיק וחיסון פיננסי',
-      learn=['תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו', 'הקירוב: שלושה תרגולים, התשואה עולה, התשואה יורדת, ושינוי קטן מול גדול', 'תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים. מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים', 'בכל גיליון, לחיצה על תא מציגה בצד מה הוא, איך מחשבים אותו, והמספר שלו', 'מבוא לחיסון פיננסי: התחייבות, הנכסים שמולה, והסיכון', 'הבעיה במספרים: שלוש הדגמות קצרות בגיליון',
-             'שתי הדרישות של חיסון, מח״מ של תיק, והמנוף שמחלק את הכסף בין שתי אגרות החוב', 'בדיקה בגיליון שהחיסון עובד, בתשואה גבוהה ונמוכה', 'תרגול עצמי: ארבע שאלות אמריקאיות עם גיליון קטן ופתרון מלא'],
+ # Shay, 2026-12-15, after the lesson: ״לא הגעתי לחיסונים ובסוף השיעור הספקתי גם את השאלה הזו״. Lesson 7 is final, closes with his class question
+ # (the file he worked in class is linked beside the deck), and immunization with everything after it moved to lesson 8.
+ dict(k=7, date='15.12.2026', rec_soon=True, h='הקירוב, תכונות המח״מ ומקרי קצה',
+      cls='materials/lesson-7-class-question.xlsx',
+      learn=['תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו', 'הקירוב: שלושה תרגולים, התשואה עולה, התשואה יורדת, ושינוי קטן מול גדול',
+             'תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים', 'מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים', 'בכל גיליון, לחיצה על תא מציגה בצד מה הוא, איך מחשבים אותו, והמספר שלו',
+             'בסוף השיעור פתרנו באקסל את השאלה של דוד גוילבאם: אג״ח צמיתה, שלוש טענות. במצגת היא חלק 3, טענה אחר טענה, והקובץ מהשיעור נמצא ליד המצגת',
+             'לא הגענו לחיסון פיננסי. מח״מ של תיק וחיסון פיננסי עברו לשיעור 8', 'תרגול עצמי: שאלות אמריקאיות עם גיליון קטן ופתרון מלא'],
+      ),
+ # Shay, 2026-12-15: portfolio duration and immunization, as rounds of idea, practice in Excel and what we learned (a draft until it is taught)
+ dict(k=8, date='22.12.2026', draft=True, h='מח״מ של תיק וחיסון פיננסי',
+      learn=['איפה עצרנו: הכלים של שיעור 7 בטבלה אחת, והשאלה של דוד גוילבאם', 'הבעיה: התחייבות, הנכסים שמולה, והסיכון. שלושה תרגולים באקסל: ההתחייבות לבדה, הכל ב-Y, הכל ב-X',
+             'מח״מ של תיק: ממוצע משוקלל לפי שווי, בשלושה תרגולים באקסל', 'חיסון פיננסי: שתי הדרישות, והמנוף שמחלק את הכסף בין שתי אגרות החוב',
+             'ארבעה תרגולים באקסל: המשקלים והסכומים, בדיקה שהחיסון עובד בשלוש תשואות, חיסון לפי המנוף, והתחייבות בשני תשלומים',
+             'סיכום: הכלים של השיעור בטבלה אחת, וטעויות נפוצות', 'בכל גיליון, לחיצה על תא מציגה בצד מה הוא, איך מחשבים אותו, והמספר שלו'],
       ),
 ]
 
 DRAFT = ' <span class="draft">טיוטה</span>'   # Shay, 2026-11-24: a draft lesson says so beside its title and beside its meeting number
+# a file the lecturer worked in class, beside the deck (Shay, 2026-12-15: ״תצרף את הקובץ לצד הקבצים של השיעור״)
+CLS = '''<a class="lk x" href="{f}" download><span class="e">📊</span><span><b>הקובץ מהשיעור (Excel)</b><span class="d">הקובץ שבו פתרנו בכיתה את השאלה של דוד גוילבאם, כמו שנפתר בשיעור.</span></span></a>
+'''
 SUMG = '''<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
 <a class="lk s" href="lectures/lecture-{k}/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, השאלות והפתרון שלהן בגיליון, ומילון מושגים.</span></span></a>
 </div></div>'''
@@ -92,7 +107,7 @@ def card(L):
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-{k}/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור{' (טיוטה)' if L.get('draft') else ''}</b><span class="d">{'טיוטה: תעודכן לפי ההספק במפגש. ' if L.get('draft') else ''}המצגת שבה עובדים בשיעור: {n(NS)} שקפים{SX}.</span></span></a>
-{APPX.format(k=k)}</div></div>
+{APPX.format(k=k)}{CLS.format(f=L['cls'], k=k) if L.get('cls') else ''}</div></div>
 {SUMG.format(k=k)}
 <div class="grp"><h5>3. תרגילי בית</h5><div class="links">
 <a class="lk p" href="lectures/lecture-{k}/exercises-{k}.pdf" target="_blank" rel="noopener"><span class="e">📝</span><span><b>תרגילי הבית (PDF)</b><span class="d">{L['hw']}. רק התרגילים של השיעור הזה.</span></span></a>

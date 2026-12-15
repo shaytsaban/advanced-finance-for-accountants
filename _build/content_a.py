@@ -7,7 +7,7 @@ COURSE = 'מימון מתקדם לחשבונאים'
 INST = 'המכללה למנהל · מסלול חשבונאות'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 3}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 3, 8: 4}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 # Shay, 2026-11-03: lesson 1 ended before amortizing bonds. From that slide on, the content is lesson 2.
 LMETA = {
@@ -42,10 +42,17 @@ LMETA = {
          next_h='תכונות המח״מ וחיסון פיננסי', next_t='ממשיכים מהנקודה שבה עצרנו: הנוסחה של הקירוב והתרשים, תכונות המח״מ ומקרי קצה, ואחר כך מח״מ של תיק וחיסון פיננסי, צעד אחר צעד, עם בדיקה שהחיסון עובד. לפני המפגש: תרגילי הבית של שיעור 6, פרק 6 בקובץ התרגילים.'),
  # Shay, 2026-12-08: lesson 6 stopped at slide 29. Its immunization part is this lesson, after a short recap; indexed bonds move to lesson 8.
  # Shay, 2026-12-15: the recording of lesson 6 shows its properties and edge-case slides skipped, and the formula, chart and recipe only flashed: they open this lesson
- 7: dict(date='15.12.2026', draft=True, h1=('תכונות המח״מ', 'וחיסון פיננסי'), title='תכונות המח״מ, מח״מ של תיק וחיסון פיננסי',
-         sub='תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו. כך משלימים את הקירוב, את תכונות המח״מ ואת מקרי הקצה. ומשם, צעד אחר צעד: מה זה חיסון פיננסי, הבעיה בשלוש הדגמות קצרות בגיליון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד.', chip='שמונה תרגולים באקסל, הדגמות חיסון בגיליון, שתי שאלות וארבעה תרגילים אמריקאיים',
-         cover='הקירוב: הנוסחה בשקף אחד, שלושה תרגולים באקסל (התשואה עולה, התשואה יורדת, שינוי קטן מול גדול), ומה למדנו. תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים. מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים. בכל גיליון, לחיצה על תא מציגה בצד את ההסבר שלו. מבוא לחיסון פיננסי: התחייבות, הנכסים שמולה והסיכון. הבעיה בשלוש הדגמות קצרות בגיליון, שתי הדרישות של חיסון, מח״מ של תיק, המנוף, ובדיקה שהחיסון עובד, וארבעה תרגילים אמריקאיים.',
-         next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.')}[LESSON]
+ # Shay, 2026-12-15, after the lesson: he did not reach immunization, and at the end solved a perpetuity question in Excel (״דוד גוילבאם״). The lesson is
+ # final (no draft label): the approximation, the properties, the edge cases and that question in three graded sheets. Immunization opens lesson 8.
+ 7: dict(date='15.12.2026', h1=('הקירוב, תכונות המח״מ', 'ומקרי קצה'), title='הקירוב, תכונות המח״מ ומקרי קצה',
+         sub='תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו. כך משלימים את הקירוב, את תכונות המח״מ ואת מקרי הקצה, ובסוף פותרים שאלה מסכמת על אג״ח צמיתה, טענה אחר טענה.', chip='שמונה תרגולים באקסל, שאלה מסכמת בשלושה גיליונות ותרגיל אמריקאי',
+         cover='הקירוב: הנוסחה בשקף אחד, שלושה תרגולים באקסל (התשואה עולה, התשואה יורדת, שינוי קטן מול גדול), ומה למדנו. תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים. מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים. שאלה מסכמת מהשיעור: אג״ח צמיתה של דוד גוילבאם בשלוש טענות, גיליון לכל טענה. בכל גיליון, לחיצה על תא מציגה בצד את ההסבר שלו.',
+         next_h='מח״מ של תיק וחיסון פיננסי', next_t='איך מגינים על התחייבות עתידית מפני שינוי בריבית: הבעיה בגיליון, מח״מ של תיק, שתי הדרישות של חיסון והמנוף, ובדיקה שהחיסון עובד. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.'),
+ # Shay, 2026-12-15: ״את כל החומר משלב החיסונים צפונה תעביר למפגש הבא״, and the next lesson is built in full, by every rule learned so far, as a draft (״טיוטה״)
+ 8: dict(date='22.12.2026', draft=True, h1=('מח״מ של תיק', 'וחיסון פיננסי'), title='מח״מ של תיק וחיסון פיננסי',
+         sub='איך מגינים על התחייבות עתידית מפני שינוי בריבית. בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול באקסל צעד אחר צעד, ומה למדנו. הבעיה, מח״מ של תיק, ואז החיסון עצמו ובדיקה שהוא עובד.', chip='עשרה תרגולים באקסל, ובכל גיליון הסבר לכל תא',
+         cover='תזכורת לכלים של שיעור 7. הבעיה: התחייבות מול ריבית, בשלושה תרגולים באקסל (ההתחייבות לבדה, הכל באג״ח ארוכה, הכל באג״ח קצרה). מח״מ של תיק: ממוצע משוקלל לפי שווי, בשלושה תרגולים, ובהם תיק של מק״מ ואג״ח צמיתה. חיסון פיננסי: שתי הדרישות והמנוף, וארבעה תרגולים: המשקלים, הבדיקה בשלוש תשואות, חיסון לפי המנוף והתחייבות בשני תשלומים. סיכום, טעויות נפוצות ותרגילי הבית.',
+         next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 8, פרק 8 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
 CUR = [None]       # current part number
@@ -554,5 +561,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6h.py', 'content_l6a.py'], 7: ['content_l5h.py', 'content_l6h.py', 'content_l7a.py']}[LESSON]:
+for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6h.py', 'content_l6a.py'], 7: ['content_l5h.py', 'content_l6h.py', 'content_l7a.py'], 8: ['content_l5h.py', 'content_l6h.py', 'content_l8a.py']}[LESSON]:
     exec(R(_f))

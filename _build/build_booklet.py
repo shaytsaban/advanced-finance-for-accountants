@@ -16,8 +16,8 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 FONTS = os.path.join(ROOT, '..', 'iit-build', 'fonts')
 FB, FR = os.path.join(FONTS, 'davidbd.ttf'), os.path.join(FONTS, 'david.ttf')
 FONT = {True: fitz.Font(fontfile=FB), False: fitz.Font(fontfile=FR)}
-LESSON_FILES = [1, 2, 3, 4, 5, 6, 7]     # lessons that have a card on the site
-TAUGHT = 6                                # the last lesson taught: the chapters up to it follow what was taught; the next one follows the draft
+LESSON_FILES = [1, 2, 3, 4, 5, 6, 7, 8]     # lessons that have a card on the site
+TAUGHT = 7                                # the last lesson taught: the chapters up to it follow what was taught; the next one follows the draft
 TOP, BOT = 72, 772              # the body of a page, between the running header and the page number
 OLD = sorted({OC(k) for k in NEW})   # chapters of the original that are cut into pieces, by label: '1' to '4', and '5א'; 'N' = the new exercises
 HEB = re.compile(r'[֐-׿]')
@@ -271,8 +271,8 @@ def build_pdf(kind):
     return src, body, toc, rng, first
 
 
-OLD_TITLES = {'8': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',   # by the new label (SHIFT)
-              '9': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '10': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '12': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
+OLD_TITLES = {'9': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',   # by the new label (SHIFT)
+              '10': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '11': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '13': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
 
 
 def pdfs():
@@ -314,7 +314,7 @@ def new_sheet(W0):
     T = dict(hdr=t.cell(a, 1), text=t.cell(a + 1, 1), step=t.cell(a + 2, 1), label=t.cell(a + 3, 1), inp=t.cell(a + 3, 4), form=t.cell(a + 5, 4), note=t.cell(a + 5, 5),
              th=t.cell(a + 8, 2), tl=t.cell(a + 9, 2), td=t.cell(a + 9, 3), tlb=t.cell(a + 14, 2), tdb=t.cell(a + 14, 3), res=t.cell(a + 15, 4), mis=t.cell(a + 16, 1), ans=t.cell(a + 17, 1))
     assert T['hdr'].fill.fgColor.rgb == 'FFFCE4D6' and T['res'].fill.fgColor.rgb == 'FFFFFF00' and str(T['ans'].value).startswith('התשובה') and T['th'].value == 'עיתוי t', 'the template block moved'
-    FMT = {'num': '#,##0.00;(#,##0.00)', 'pct': '0.00%;(0.00%)', 'num4': '0.0000;(0.0000)'}   # negatives in parentheses
+    FMT = {'num': '#,##0.00;(#,##0.00)', 'pct': '0.00%;(0.00%)', 'num4': '0.0000;(0.0000)', 'int': '#,##0'}   # negatives in parentheses
     ws = W0.create_sheet('שיעור N'); ws.sheet_view.rightToLeft = True
     for k, dim in t.column_dimensions.items(): ws.column_dimensions[k].width = dim.width
     def put_cell(r, col, v, tpl, fmt=None, merge=None):

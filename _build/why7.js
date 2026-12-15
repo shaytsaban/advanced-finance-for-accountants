@@ -35,7 +35,9 @@
    const w=W[a]||[],val=txt(a),raw=api.raw(a)||'';let what=w[0]||'';
    if(!what&&V.includes(a))what='נתון מהשאלה. מקלידים אותו כפי שהוא כתוב בשאלה'+(/%$/.test(val)||/^pct/.test((cfg.fmt||{})[a]||'')?', עם סימן האחוז':'')+'.';
    if(!what){const st=(cfg.steps||[]).find(s=>a in s.cells);if(st)what=st.note;}
-   let o='<div class="wa"><b dir="ltr">'+a+'</b> '+name(a)+'</div>'+(what?'<p>'+what+'</p>':'');
+   /* an anchored address (B$1, $B4) inside Hebrew words is shown left to right, or the dollar sign jumps to the other side (its digits may come wrapped as a number) */
+  {const A='\\$?[A-Z]{1,2}\\$?(?:<span class="n">)?\\d+(?:</span>)?';what=what.replace(new RegExp(A+'(?::'+A+')?','g'),m=>/\$/.test(m)?'<span dir="ltr" style="unicode-bidi:isolate">'+m.replace(/<\/?span[^>]*>/g,'')+'</span>':m);}
+  let o='<div class="wa"><b dir="ltr">'+a+'</b> '+name(a)+'</div>'+(what?'<p>'+what+'</p>':'');
    if(val){const n=w[1]?fill(w[1]):'';if(n)o+='<p class="wn">'+n+'</p>';
     if(raw[0]==='=')o+='<p class="wf">בתא: <code dir="ltr">'+esc(raw)+'</code></p>';}
    else if(T.includes(a))o+='<p class="wf">התא עוד ריק. נסו לבד, או לחצו ״הצעד הבא״.</p>';

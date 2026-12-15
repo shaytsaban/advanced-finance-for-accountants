@@ -30,13 +30,23 @@ RELAID = {
                  # stays at the head of the indexed-bonds chapter
                  ('בחירת אג״ח לפי צפי לריבית', ['4.12'])], exams=[]),
  # Shay, 2026-12-08: lesson 6 stopped at slide 29, at the end of the approximation. Portfolio duration and immunization, with their exercises and the
- # two duration exams (both are immunization questions), open lesson 7. Indexed bonds and the chapters after them move one lesson forward.
- 7: dict(title='תכונות המח״מ, מח״מ של תיק וחיסון פיננסי',
-         groups=[('תכונות המח״מ: קופון, תשואה ורגישות לריבית', ['5א.3', '5א.10']),
-                 ('מח״מ של תיק, וחיסון פיננסי', ['5א.4', '5א.7', '5א.5', '5א.12', '5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
+ # two duration exams (both are immunization questions), opened lesson 7. Indexed bonds and the chapters after them moved one lesson forward.
+ # Shay, 2026-12-15, after lesson 7: it taught the approximation (small and large changes), the properties and the edge cases, and closed with a
+ # perpetuity question; immunization moved to lesson 8. Chapter 7 follows the lesson's three rounds. The original booklet has no exercise on the
+ # approximation for small against large changes, on a T-bill's duration or on a perpetuity's: three new ones (booklet_new.py), as in chapter 6.
+ 7: dict(title='הקירוב, תכונות המח״מ ומקרי קצה: מק״מ ואג״ח צמיתה',
+         groups=[('הקירוב: שינוי קטן מול שינוי גדול', ['N7.1']),
+                 ('תכונות המח״מ: קופון, תשואה ואפס קופון', ['5א.3', '5א.10']),
+                 ('מקרי קצה: המח״מ של מק״מ ושל אג״ח צמיתה', ['N7.2', 'N7.3'])], exams=[]),
+ # Shay, 2026-12-15: portfolio duration and immunization are lesson 8, in its order: portfolio duration, then immunization from the requirements to
+ # the units to buy, then the hard cases (two payments, part of the portfolio already held, checking a proposal), and the two exam-style exercises.
+ 8: dict(title='מח״מ של תיק וחיסון פיננסי',
+         groups=[('מח״מ של תיק: ממוצע משוקלל לפי שווי', ['5א.4']),
+                 ('חיסון פיננסי: הדרישות, המשקלים והסכומים', ['5א.7', '5א.5', '5א.12']),
+                 ('חיסון מורכב: שני תשלומים, תיק קיים ובדיקת הצעה', ['5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
 }
 # the chapters after them keep their content and move one lesson forward: old label -> new label
-SHIFT = [('5', '8'), ('6', '9'), ('7', '10'), ('9', '12')]
+SHIFT = [('5', '9'), ('6', '10'), ('7', '11'), ('9', '13')]   # Shay, 2026-12-15: immunization took lesson 8, so these move one more lesson
 # a lesson whose homework also takes a whole moved chapter: lesson -> new labels of those chapters
 EXTRA = {}
 
