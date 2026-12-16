@@ -45,7 +45,7 @@ LESSONS = [
  # as rounds of idea, practice in Excel and what we learned (״אתה מציג מושג, מבהיר אותו בשקף אחד, עובר ישירות לתרגול, ואז מראה מה למדנו מהתהליך״)
  # Shay, 2026-12-15, after the lesson: ״לא הגעתי לחיסונים ובסוף השיעור הספקתי גם את השאלה הזו״. Lesson 7 is final, closes with his class question
  # (the file he worked in class is linked beside the deck), and immunization with everything after it moved to lesson 8.
- dict(k=7, date='15.12.2026', rec_soon=True, h='הקירוב, תכונות המח״מ ומקרי קצה',
+ dict(k=7, date='15.12.2026', rec='https://youtu.be/t0___G-oTyk', h='הקירוב, תכונות המח״מ ומקרי קצה',
       cls='materials/lesson-7-class-question.xlsx',
       learn=['תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו', 'הקירוב: שלושה תרגולים, התשואה עולה, התשואה יורדת, ושינוי קטן מול גדול',
              'תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים', 'מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים', 'בכל גיליון, לחיצה על תא מציגה בצד מה הוא, איך מחשבים אותו, והמספר שלו',
