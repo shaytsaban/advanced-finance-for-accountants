@@ -60,8 +60,9 @@ if LESSON >= 6:   # Shay, 2026-12-08: a term title may hold a number (״שלב 1
 LABCSS = R('lab.css') if LESSON >= 6 else ''
 if LESSON >= 7:   # Shay, 2026-12-15: a click on any cell explains it beside the sheet
     js += '\n' + R('why7.js'); LABCSS += R('why7.css')
-if LESSON >= 8:   # Shay, 2026-12-15: ״תמצא דרך יצירתית לייצר פדגוגיה מושלמת״: the balance lab of lesson 8
+if LESSON >= 8:   # Shay, 2026-12-15: ״תמצא דרך יצירתית לייצר פדגוגיה מושלמת״: the process strip of lesson 8 on
     js += '\n' + R('l8lab.js'); LABCSS += R('l8lab.css')
+    _a = '<b>צעד ${stepK} מתוך ${cfg.steps.length}:</b> '; assert js.count(_a) == 1; js = js.replace(_a, '')   # the strip above the sheet shows where we are
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + LABCSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail

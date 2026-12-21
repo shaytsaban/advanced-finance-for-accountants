@@ -144,7 +144,7 @@ cover = (f'<div class="cover"><div class="c-top">{INST}</div><div class="c-title
          '<div class="c-meta">' + TX((f'מפגש {LMETA["date"]}' if LMETA['date'] else f'מפגש {LESSON}') + ' · ' + SEM) + '<br>' + TX('כל הגדרות השיעור, הדוגמאות, פתרונות הפעילויות, השאלות עם הפתרון בגיליון ומילון המושגים.') + '</div>'
          '<div class="c-author"><div class="c-name">ד״ר שי צבאן</div><div class="c-mail" dir="ltr">shay.tsaban@gmail.com</div></div></div>')
 toc = '<div class="toc"><h1>תוכן העניינים</h1><ol>' + ''.join(f'<li>{parts[n][0]["h"]}</li>' for n in range(1, TOTAL_PARTS + 1)) + '</ol></div>'
-page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
+page = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>{COURSE} | שיעור {LESSON} | סיכום</title><style>{CSS}ol.req{{list-style:none;padding:0}}</style></head><body>{cover}{toc}{body}</body></html>').replace('¤', '$')
 for bad in ('—', '־'):
     assert bad not in page, bad
 d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))

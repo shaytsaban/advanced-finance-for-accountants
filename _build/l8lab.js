@@ -1,27 +1,23 @@
-/* Lesson 8 (Shay, 2026-12-15): ״תמצא דרך יצירתית לייצר פדגוגיה מושלמת״. The balance lab: a slider moves 1,000 between X and Y; the boxes grow and shrink
-   on the beam, the fulcrum (the portfolio's duration) slides along the time axis, and the surplus against the liability is repriced in three yields.
-   Students find the mix (about a third in X, the fulcrum on 6) before they meet the two requirements and the lever.
-   The slider moves like the picture: its value is the money in Y, so dragging right moves money to Y and the fulcrum right, toward 8. */
+/* Lesson 8 on (Shay, 2026-12-21: ״תרגילי אקסל מוסברים יפה שלב שלב לפי התהליכים הרלוונטיים עם אקסל ברור לעין״).
+   A strip above each sheet shows the process: one chip per step, named by the step's own note (״שלב 2, המשקלים: ...״). The current step is lit, the done
+   ones are ticked, and a click on a chip fills the sheet up to that step. The row height and the type size come from the build (cfg.rh, cfg.fs). */
 (function(){
- const fmt=(v,d)=>{const t=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return v<0&&/[1-9]/.test(t)?'('+t+')':t;};
- const N=t=>'<span class="n">'+t+'</span>';
- document.querySelectorAll('.lab8').forEach(L=>{
-  const c=JSON.parse(L.dataset.c),q=s=>L.querySelector(s),inp=q('input[type=range]');
-  const fv=c.tot*Math.pow(1+c.y0,c.dl),px=d=>c.x0+d*c.sc;
-  function box(sel,d,w,amt){const h=c.hmin+c.hmax*w;const r=q(sel+' rect'),t=q(sel+' .amt');
-   r.setAttribute('y',(c.beam-h).toFixed(1));r.setAttribute('height',h.toFixed(1));t.setAttribute('y',(c.beam-h-9).toFixed(1));t.textContent=fmt(amt,0)+' ש״ח';}
-  function upd(){const x=c.tot-Math.max(0,Math.min(c.tot,+inp.value)),wx=x/c.tot,wy=1-wx,D=wx*c.dx+wy*c.dy;
-   const s=c.ys.map(y=>{const v=x*Math.pow(1+c.y0,c.dx)/Math.pow(1+y,c.dx)+(c.tot-x)*Math.pow(1+c.y0,c.dy)/Math.pow(1+y,c.dy)-fv/Math.pow(1+y,c.dl);return Math.abs(v)<.005?0:v;});
-   box('.bx',c.dx,wx,x);box('.by',c.dy,wy,c.tot-x);
-   const f=px(D);q('.ful').setAttribute('points',f.toFixed(1)+','+(c.beam+4)+' '+(f-24).toFixed(1)+','+c.axis+' '+(f+24).toFixed(1)+','+c.axis);
-   q('.l8-x').innerHTML=N(fmt(x,2));q('.l8-y').innerHTML=N(fmt(c.tot-x,2));q('.l8-d').innerHTML=N(fmt(D,2));
-   s.forEach((v,i)=>{const e=q('.l8-s'+i);e.innerHTML=N(fmt(v,2));e.classList.toggle('ok',i!==1&&Math.abs(v)<1);e.classList.toggle('bad',i!==1&&v<=-1);});
-   const ok=Math.abs(s[0])<1&&Math.abs(s[2])<1;L.classList.toggle('found',ok);
-   q('.l8-msg').innerHTML=ok?'מצאתם: בערך שליש ב-X, ונקודת האיזון של התיק על '+N('6')+', בדיוק מתחת להתחייבות. העודף כמעט אפס, גם בתשואה נמוכה וגם בתשואה גבוהה.'
-    :D>c.dl?'מח״מ התיק '+N(fmt(D,2))+': ארוך מההתחייבות. בתשואה גבוהה חסר כסף. העבירו כסף ל-X.'
-    :'מח״מ התיק '+N(fmt(D,2))+': קצר מההתחייבות. בתשואה נמוכה חסר כסף. העבירו כסף ל-Y.';}
-  inp.addEventListener('input',upd);inp.addEventListener('keydown',e=>e.stopPropagation());
-  L.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.v;upd();});
-  upd();
- });
+ function bind(){document.querySelectorAll('.xlq.qx').forEach(b=>{const h=b.querySelector('.sheet');if(!h||!h.__api||b.__p8)return;b.__p8=1;
+  let cfg={};try{cfg=JSON.parse(b.dataset.cfg);}catch(_){}
+  if(cfg.rh){b.style.setProperty('--rh',cfg.rh+'px');b.style.setProperty('--fs',cfg.fs+'px');}
+  /* the buttons stay in one line above the sheet; one explanation at a time beside it: the step's note, or the note of the cell that was clicked */
+  const tl=b.querySelector('.xl-tools'),box=b.querySelector('.why7'),xf=b.querySelector('.xfbs');
+  if(tl&&tl.__home){tl.classList.remove('side');tl.__home[0].insertBefore(tl,tl.__home[1]);}
+  if(box&&xf){const f0=xf.querySelector('.xl-fb'),fit=()=>{const s=b.closest('.slide');if(s.classList.contains('on')&&window.__fitSheets)window.__fitSheets(s);};
+   new MutationObserver(()=>{b.classList.toggle('noted',!!f0.textContent.trim());fit();}).observe(f0,{childList:true,subtree:true});
+   h.addEventListener('pointerdown',e=>{if(e.target.closest('td')){b.classList.remove('noted');fit();}},true);}
+  const api=h.__api,st=cfg.steps||[];if(!st.length)return;
+  const bar=document.createElement('div');bar.className='proc8';let n=0;
+  st.forEach((s,i)=>{const t=s.note.replace(/<[^>]+>/g,''),m=/^שלב \d+, ([^:,]{2,44})[:,]/.exec(t),c=document.createElement('button');
+   c.innerHTML='<i>'+(m?++n:'✎')+'</i>'+(m?m[1]:'נתונים');c.onclick=()=>{api.reset();for(let k=0;k<=i;k++)api.stepNext();};bar.appendChild(c);});
+  b.insertBefore(bar,b.firstChild);
+  const upd=()=>{const k=api.stepCount();[...bar.children].forEach((c,i)=>{c.classList.toggle('done',i<k-1);c.classList.toggle('now',i===k-1);});};
+  const fb=b.querySelector('.xl-fb');if(fb)new MutationObserver(upd).observe(fb,{childList:true,subtree:true});upd();
+ });const s=document.querySelector('.slide.on');if(s&&window.__fitSheets)window.__fitSheets(s);}
+ bind();addEventListener('load',()=>{bind();setTimeout(bind,300);});
 })();

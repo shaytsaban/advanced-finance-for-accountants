@@ -1,20 +1,26 @@
-.lab8 .l8svg{padding:6px 14px 2px}.lab8 .ful{fill:#ff6a4d;transition:none}.lab8.found .ful{fill:#2e9e4f}.lab8.found .tgt{stroke:#2e9e4f}
-.lab8 .l8row{display:flex;gap:16px;margin-top:12px}.lab8 .l8row>.card{flex:1;padding:12px 18px}
-.lab8 .l8amt{font-size:21px;font-weight:700;margin:0 0 6px}.lab8 .l8amt b{color:#3b2a8c}.lab8 .l8amt b.yy{color:#0b6e65}
-.lab8 input[type=range]{width:100%;accent-color:#6d4df2;height:26px;margin:4px 0 8px;direction:ltr}
-.lab8 .l8btn{display:flex;gap:8px;flex-wrap:wrap}.lab8 .l8btn button{font:inherit;font-size:18px;font-weight:700;border:2px solid #c9d2ea;background:#fff;border-radius:99px;padding:3px 14px;cursor:pointer}
-.lab8 .l8btn button:hover{border-color:#6d4df2}
-.lab8 table.l8t{border-collapse:collapse;width:100%;font-size:20px}.lab8 table.l8t th,.lab8 table.l8t td{border-bottom:1.5px solid #e3e8f4;padding:4px 8px;text-align:center}
-.lab8 table.l8t th:first-child,.lab8 table.l8t td:first-child{text-align:right}.lab8 td.ok{background:#e6f6e1;color:#14532d;font-weight:800}.lab8 td.bad{background:#fde4e1;color:#9b1c1c;font-weight:800}
-.lab8 .l8msg{margin-top:8px;font-size:19px;font-weight:700;color:#7a1d1d;min-height:54px}.lab8.found .l8msg{color:#14532d}
 
-/* lesson 8 route slide: the three helpers of the deck, each with a live sample */
-.use8{padding:12px 20px;margin-top:12px}.use8 .u8h{font-size:21px;font-weight:800;color:var(--ink);margin:0 0 8px}
-.use8 .u{display:flex;align-items:center;gap:16px;font-size:20px;line-height:1.35;color:var(--ink2);padding:7px 0;border-top:1.5px solid #eef1f8}
-.use8 .u>i{flex:0 0 330px;font-style:normal;display:flex;justify-content:center}
-.use8 .k8{color:var(--coral);font-weight:800;font-size:19px;border-bottom:2px dotted var(--coral)}.use8 .k8 .term{border:0}
-.use8 .b8{background:#1b2d55;color:#fff;border-radius:8px;padding:4px 14px;font-weight:700;font-size:18px}
-.use8 .c8{border:2.5px solid #217346;background:#e8f5ee;border-radius:4px;padding:2px 18px;font-weight:800;font-size:19px;color:#14532d}
-
-/* lesson 8 part openers: the lesson's axis with what is known so far */
-.pd-pic{background:#fff;border-radius:14px;padding:4px 14px;margin:10px 0 14px;max-width:1000px}.pd-pic svg{display:block;width:100%;height:auto}
+/* Lesson 8 on: the sheet is the lesson. It takes two thirds of the slide, and its rows and type grow to fill the height */
+.slide.qslide{padding:18px 28px 44px}.qslide .kick{font-size:17px;margin-bottom:0}.qslide h2{font-size:28px;margin-bottom:8px}
+.qslide .qx{grid-template-columns:400px minmax(0,1fr);gap:10px 14px}
+.proc8{grid-column:1/-1;display:flex;gap:6px}
+.proc8 button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;font:700 17px/1.15 Rubik,Heebo,sans-serif;color:#1b2d55;background:#fff;border:2px solid #cfd7ea;border-radius:10px;padding:6px 9px;cursor:pointer}
+.proc8 button:hover{border-color:#217346}
+.proc8 i{font-style:normal;flex:none;display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;background:#e8eefb;font-weight:800;font-size:16.5px}
+.proc8 .done{background:#e3f6ea;border-color:#9ad3b1}.proc8 .done i{background:#25a65f;color:#fff}
+.proc8 .now{background:#1b2d55;border-color:#1b2d55;color:#fff}.proc8 .now i{background:#ffd37a;color:#1b2d55}
+.qslide .xl-g td{height:var(--rh,32px);font-size:var(--fs,17px)}
+.qslide .xl-g td.f{font-size:calc(var(--fs,17px)*.8)}
+.qslide .xl-in,.qslide .xl-ed .xl-ov{font-size:var(--fs,17px)}
+.qslide .xl-g th{font-size:17px}
+.qslide .xl-bar,.qslide .xl-bov{font-size:20px}.qslide .xl-name{font-size:18px}
+.qslide .xl-g td.stp{background:#dfe8fc}
+.qslide .xl-step{font-size:19px!important;line-height:1.4;background:#fff7e0;border-right:6px solid #ffb020}
+.qslide .xl-rib{display:none}.qslide .xl-top{border-radius:8px 8px 0 0}
+.qslide .xl-tools{flex-wrap:nowrap;gap:5px;padding:4px 5px}.qslide .xl-tools button{padding:6px 9px;white-space:nowrap}
+.qslide .noted .why7{display:none}.qslide .xlq.qx:not(.noted) .xfbs{display:none}
+.qslide .qx .qr .card.qstem{padding:9px 14px}.qslide .qx .qr .card.qstem p{font-size:18px;line-height:1.34;margin-bottom:3px}.qslide ol.req li{font-size:17.5px;line-height:1.3}
+.qslide .why7{margin-top:10px;max-height:none}.qslide .why7 .wt,.qslide .why7 .wh{font-size:18.5px}
+/* the parts on the route slide are links */
+.go8{cursor:pointer;color:#1b2d55;border-bottom:2px dotted #ff6a4d}
+/* the four answers two by two, so the explanation fits under them */
+.qslide .qx .mc .o{display:inline-block;width:calc(50% - 4px);box-sizing:border-box;margin:3px 0;vertical-align:top;font-size:17px}.qslide .qx .mc .o:nth-of-type(odd){margin-inline-end:4px}

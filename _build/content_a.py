@@ -50,8 +50,8 @@ LMETA = {
          next_h='מח״מ של תיק וחיסון פיננסי', next_t='איך מגינים על התחייבות עתידית מפני שינוי בריבית: הבעיה בגיליון, מח״מ של תיק, שתי הדרישות של חיסון והמנוף, ובדיקה שהחיסון עובד. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.'),
  # Shay, 2026-12-15: ״את כל החומר משלב החיסונים צפונה תעביר למפגש הבא״, and the next lesson is built in full, by every rule learned so far, as a draft (״טיוטה״)
  8: dict(date='22.12.2026', draft=True, h1=('מח״מ של תיק', 'וחיסון פיננסי'), title='מח״מ של תיק וחיסון פיננסי',
-         sub='איך מגינים על התחייבות עתידית מפני שינוי בריבית. בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול באקסל צעד אחר צעד, ומה למדנו. הבעיה, מח״מ של תיק, ואז החיסון עצמו ובדיקה שהוא עובד.', chip='מעבדה שבה מוצאים את החיסון לבד, ו״שכחתם?״ בכל שקף',
-         cover='כל השיעור בתמונה אחת: ההתחייבות, שתי אגרות החוב והסיכון, עם שני הדברים היחידים שצריך לזכור מהשיעורים הקודמים. הבעיה בשלושה תרגולים באקסל. מח״מ של תיק בתרגול אחד, ועוד שניים בסוף אם נשאר זמן. חיסון פיננסי: מעבדה שבה מוצאים את החלוקה בעצמכם, ורק אחריה שתי הדרישות, המנוף וארבעה תרגולים. ובכל שקף, קישור ״שכחתם?״ שמזכיר בדיוק את מה שהשקף צריך.',
+         sub='איך מגינים על התחייבות עתידית מפני שינוי בריבית. 16 תרגולים באקסל, שלב אחר שלב: הבעיה, מח״מ של תיק, החיסון עצמו, ובדיקה שהוא עובד.', chip='כל תרגול שלב אחר שלב, עם הסבר לכל תא',
+         cover='16 תרגולים באקסל, שלב אחר שלב. הבעיה: ההתחייבות, הכל באג״ח ארוכה, הכל באג״ח קצרה, והקירוב לפי המח״מ. מח״מ של תיק: שתי אגרות חוב, שלוש, ואג״ח עם קופון. חיסון פיננסי: ניסוי וטעייה, המשקלים, בדיקה בשלוש תשואות, התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה אג״ח קונים. לתרגול נוסף: מק״מ וצמיתה בתיק, ובדיקת הצעה.',
          next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 8, פרק 8 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -405,13 +405,18 @@ def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None
     # caps its height to the free space, so it always fills the area under and beside the table. The spec (and the appendix) keep the real size.
     real_w = sum(widths) + max(0, cs - len(widths)) * 92
     pad_c = max(0, int(((540 if side else 760) - real_w - 50) // 80))
+    # Shay, 2026-12-21: the sheet is the lesson. From lesson 8 it takes two thirds of the slide, holds only the rows it uses, and its rows and type grow to fill the height
+    BIG = side and LESSON >= 8
+    if BIG: pad_c = max(0, int((470 - real_w) // 80))
     widths = list(widths) + [92] * max(0, cs - len(widths)) + [80] * pad_c
-    cfgd = dict(rows=rs + 14, cols=cs + pad_c, widths=widths, data={k: str(v) for k, v in data.items()}, targets=targets, solution=sol, headRows=head, inputs=[], fmt=fmt, solFmt=fmt,
+    cfgd = dict(rows=rs + ((1 if rs < 12 else 0) if BIG else 14), cols=cs + pad_c, widths=widths, data={k: str(v) for k, v in data.items()}, targets=targets, solution=sol, headRows=head, inputs=[], fmt=fmt, solFmt=fmt,
                 hints=[TX(FXW(x)) for x in (hints or ['קראו שוב את כותרת העמודה, וכתבו את החישוב במילים לפני הנוסחה.'])], remind=TX(FXW(remind or '')), partial=partial or targets[:1], values=values, done=TX(FXW(done)))
     if not remind: cfgd.pop('remind')
     if traps: cfgd['traps'] = {a: [[f, TX(FXW(m))] for f, m in L] for a, L in traps.items()}
     if allow is not None: cfgd['allow'] = allow
     if r0 > 1: cfgd['r0'] = r0
+    if BIG:
+        rh = min(52, 418 // cfgd['rows']); cfgd['rh'] = rh; cfgd['fs'] = round(min(24, max(16.6, rh * .56), 17 * 760 / (sum(widths) + 10)), 1)
     cfgd['maxh'] = maxh or 2000   # the real height is fitted to the slide at runtime
     if tol is not None: cfgd['tol'] = tol
     if signMsg: cfgd['signMsg'] = TX(signMsg)
