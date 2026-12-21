@@ -15,3 +15,6 @@
 .use8 .k8{color:var(--coral);font-weight:800;font-size:19px;border-bottom:2px dotted var(--coral)}.use8 .k8 .term{border:0}
 .use8 .b8{background:#1b2d55;color:#fff;border-radius:8px;padding:4px 14px;font-weight:700;font-size:18px}
 .use8 .c8{border:2.5px solid #217346;background:#e8f5ee;border-radius:4px;padding:2px 18px;font-weight:800;font-size:19px;color:#14532d}
+
+/* lesson 8 part openers: the lesson's axis with what is known so far */
+.pd-pic{background:#fff;border-radius:14px;padding:4px 14px;margin:10px 0 14px;max-width:1000px}.pd-pic svg{display:block;width:100%;height:auto}
