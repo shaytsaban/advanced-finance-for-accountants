@@ -224,12 +224,12 @@ def html(key, kind):
     return f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{ex}{sol}</body></html>'
 
 
-def render(key, kind):
+def render(key, kind, page=None):
     """The exercise (kind 'ex') or the exercise and its solution, as pages of the booklet's size; the number is drawn by the caller."""
     d = tempfile.mkdtemp(dir=os.environ.get('TMPDIR'))
     for f in ('DavidLibre-Regular.ttf', 'DavidLibre-Bold.ttf'): shutil.copy(os.path.join(DLF, f), d)
     shutil.copy(DJV, d)
-    open(os.path.join(d, 'x.html'), 'w', encoding='utf8').write(html(key, kind))
+    open(os.path.join(d, 'x.html'), 'w', encoding='utf8').write(page or html(key, kind))
     out = os.path.join(d, 'x.pdf')
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={d}/p', '--no-pdf-header-footer', '--virtual-time-budget=5000',
                     f'--print-to-pdf={out}', 'file://' + os.path.join(d, 'x.html')], capture_output=True, timeout=180)
@@ -237,6 +237,11 @@ def render(key, kind):
     names = {f[3].split('+')[-1] for p in doc for f in p.get_fonts()}
     assert any('DavidLibre' in n or 'David-Libre' in n for n in names), ('David Libre did not load', names)
     return doc
+
+
+def solution_page(body, top):
+    """A solution alone, for a page whose question already ends at top: the first page starts there, the next ones at the head of the page."""
+    return f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{CSS}@page :first{{margin-top:{top:.1f}pt}}</style></head><body>{body}</body></html>'
 
 
 def word_span(page):

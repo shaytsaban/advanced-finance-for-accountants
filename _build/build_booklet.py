@@ -2,14 +2,15 @@
 # From the original files in src/ it writes the full exercise file, the full solutions booklet and the solutions workbook
 # (../materials/afm-*.pdf, .xlsx), and for each built lesson its own chapter (../lectures/lecture-N/exercises-N.pdf, solutions-N.*).
 # Chapters 1 to 4 are cut exercise by exercise and renumbered; later chapters keep their pages and move one lesson forward.
-# Run: python3 build_booklet.py            (all)      python3 build_booklet.py pdf | xlsx
+# Run: python3 build_booklet.py            (all)      python3 build_booklet.py pdf [ex | sol] | xlsx
 import copy, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import fitz
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
 from booklet_plan import RELAID, SHIFT, NEW, CH, EXTRA, OC
-from booklet_new import NEWX, render, word_span
+from booklet_new import NEWX, render, solution_page, word_span
+from booklet_re9 import RES        # the original exercises whose solutions were rewritten as sheets
 H = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(H, '..'))
 SRC = os.path.join(H, 'src')
@@ -92,6 +93,19 @@ def pieces(doc, A, key, end_page):
         if b - a < 4: continue
         cb = content_bottom(doc[p], a, b)
         if cb and cb - a > 4: out.append((p, a, cb))
+    return out
+
+
+def questions(doc, A, key):
+    """The question of an exercise in RES, without its old solution: a span for each part, the first one with the header and the story."""
+    i = next(j for j, a in enumerate(A) if a[0] == key); j = i + 1
+    while j < len(A) and A[j][0].startswith('S'): j += 1
+    out = []
+    for _, p, y in [A[i]] + A[i + 2:j]:
+        sol = min((l['bbox'][1] for b in doc[p].get_text('dict')['blocks'] for l in b.get('lines', []) if l['bbox'][1] > y
+                  and abs(l['spans'][0]['size'] - 12.5) < .3 and ''.join(s['text'] for s in l['spans']).strip() == 'פתרון'), default=BOT + 5)   # none: the old solution was on the next page
+        y = max(y, 75.2); out.append((p, y, content_bottom(doc[p], y, sol - 5) - 5))   # below the rule of the running header, and up to the end of the bar
+    assert len(out) == len(RES[key]['parts']), key
     return out
 
 
@@ -203,7 +217,7 @@ def front(kind, toc, total):
 <p>כל התרגילים הם שאלות אמריקאיות עם חמש תשובות, ותשובה אחת נכונה בלבד. פותרים ב-Excel: בונים את החישוב בגיליון, ורק אחר כך בוחרים תשובה. כשלא נאמר אחרת, הערך הנקוב של אג״ח הוא 100 ש״ח.</p>
 <p>פתרונות מלאים נמצאים בחוברת הפתרונות ובקובץ ה-Excel הנלווה, באותו מספור.</p>''' if kind == 'ex' else
             '''<p>החוברת בנויה לפי השיעורים כפי שנלמדו בפועל, באותו סדר ובאותו מספור כמו קובץ התרגילים: פרק לכל שיעור.</p>
-<p>כל פתרון מתחיל במה נתון ומה נדרש, ממשיך בשלבים, ומסתיים בתשובה ובהסבר למה כל אחת מהתשובות האחרות שגויה. כדאי לפתור כל תרגיל בעצמכם, ורק אחר כך לבדוק מול הפתרון.</p>''')
+<p>כל פתרון בנוי בשלבים, ומסתיים בתשובה ובהסבר למה כל אחת מהתשובות האחרות שגויה. כדאי לפתור כל תרגיל בעצמכם, ורק אחר כך לבדוק מול הפתרון.</p>''')
     html = (f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{CSS}@page{{size:A4;margin:20mm 24mm 18mm}}body{{font-size:11.5pt;line-height:1.38}}'
             'h1{font-size:19pt;border:1.4pt solid #000;padding:5pt 10pt;margin:0 0 4mm}h2{font-size:14pt;margin:5mm 0 2mm}p{margin:0 0 2.5mm}'
             'table{border-collapse:collapse;width:100%}td{border-bottom:.6pt solid #999;padding:2.5pt 6pt;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap;width:22mm}td:last-child{width:12mm;text-align:left}'
@@ -230,6 +244,7 @@ def build_pdf(kind):
     first = {lab: p for lab, p in st}; nxt = {st[i][0]: (st[i + 1][1] if i + 1 < len(st) else end) for i in range(len(st))}
     A = {c: anchors(src, c, first[c], nxt[c] - 1) for c in OLD if c != 'N'}
     made = []   # the rendered new exercises, kept open while their pages are placed
+    Q = {k: questions(src, A[OC(k)], k) for k in RES} if kind != 'ex' else {}   # read before the numbers are redrawn
     prepare(src, first, nxt)
     if kind != 'ex':   # Shay, 2026-12-22: the balance sheet of 100 against 100 is not in the lesson as it was taught; the solution points at the exercises that are
         for pg in src:
@@ -259,6 +274,19 @@ def build_pdf(kind):
         keys = [k for _, it in P['groups'] for k in it] + P['exams']
         for key in keys:
             oc = OC(key)
+            if kind != 'ex' and key in RES:   # the question as it is in the booklet, and the solution as a sheet, from where the question ends
+                for (p, a, b), part in zip(Q[key], RES[key]['parts']):
+                    if y + b - a + 120 > BOT: page = newpage(); y = TOP + 4
+                    page.show_pdf_page(fitz.Rect(0, y, W, y + b - a), src, p, clip=fitz.Rect(0, a, W, b)); y += b - a
+                    nd = render(key, kind, solution_page(part['html'], y)); made.append(nd)
+                    for q in range(nd.page_count):
+                        a1 = y if q == 0 else TOP; b1 = content_bottom(nd[q], a1, BOT)
+                        if not b1: continue
+                        if q: page = newpage()
+                        page.show_pdf_page(fitz.Rect(0, a1, W, b1), nd, q, clip=fitz.Rect(0, a1, W, b1)); y1 = b1
+                    y = y1 + 8
+                y += 6; count += 1
+                continue
             if oc == 'N':   # a new exercise: rendered in the booklet's layout, its number drawn at the left of ״תרגיל״ like a renumbered header
                 nd = pre[key]; made.append(nd)
                 sp = word_span(nd[0]); put(nd[0], sp['bbox'][0] - 3.2, sp['origin'][1], NEW[key], 12.5)
@@ -286,8 +314,8 @@ OLD_TITLES = {'10': 'אג״ח צמודות: מדד ודולר, ריאלי מול
               '11': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '12': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '14': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
 
 
-def pdfs():
-    for kind, name in (('ex', 'exercises'), ('sol', 'solutions')):
+def pdfs(only=None):
+    for kind, name in [x for x in (('ex', 'exercises'), ('sol', 'solutions')) if only in (None, x[0])]:
         src, body, toc, rng, first = build_pdf(kind)
         total = body.page_count + 2
         fr = front(kind, [(lab, t or OLD_TITLES[lab], p + 3) for lab, t, p in toc], total)
@@ -388,6 +416,39 @@ def new_sheet(W0):
                 ws.row_dimensions[r].height = 16.5
                 if want is not None: checks.append((key, label, f'D{r}', want))
         r += 2
+    for key, R in RES.items():   # the rewritten solutions of the original exercises: question lines as they were, then each part with its cells and its stages
+        old = next(i for i in range(1, t.max_row + 1) if re.match(rf'תרגיל {re.escape(key)}\s+\|' if '.' in key else rf'תרגיל בסגנון בחינה {key[-1]}\s+\|', str(t.cell(i, 1).value or '')))
+        put_cell(r, 1, f'תרגיל {key}  |  ' + re.split(r'\s+\|\s+', t.cell(old, 1).value, maxsplit=1)[1], T['hdr'], merge=10); ws.row_dimensions[r].height = 19.5
+        def words(r, v, kind):
+            c = put_cell(r, 1, v, T[kind], merge=10); c.alignment = Alignment(horizontal='right', readingOrder=2, vertical='top', wrap_text=True); ws.row_dimensions[r].height = 16.5 * (1 + len(v) // 105)
+        i = old + 1
+        while re.match(r'(נתון:|נדרש:|אג״ח א: ע״נ)', str(t.cell(i, 1).value or '')): r += 1; words(r, t.cell(i, 1).value, 'text'); i += 1
+        assert i > old + 1, key
+        at = {}
+        for P in R['parts']:
+            if P.get('sec'): r += 1; words(r, f'סעיף {P["sec"]}: {P["ask"]}', 'step')
+            lo, hi = P['rows']; at.update({i: r + 1 + i - lo for i in range(lo, hi + 1)})
+            shift = lambda f: re.sub(r'(\$?[A-G]\$?)(\d+)', lambda m: m[1] + str(at[int(m[2])]), f)
+            for i in range(lo, hi + 1):
+                hd = isinstance(R['data'].get(f'B{i}'), str)
+                for col, c in enumerate('ABCDEFG', 1):
+                    a = f'{c}{i}'
+                    if a in R['sol']:
+                        x = put_cell(at[i], col, shift(R['sol'][a]), T['res'], XF(R['fmt'][a])); x.alignment = Alignment(horizontal='right', readingOrder=2); checks.append((key, a, f'{c}{at[i]}', round(R['v'][a], 4)))
+                    elif a in R['data']:
+                        v = R['data'][a]; num = isinstance(v, (int, float))
+                        x = put_cell(at[i], col, v, T['th'] if hd else T['inp'] if num else T['label'], XF(R['fmt'][a]) if num else 'General'); x.alignment = Alignment(horizontal='right', readingOrder=2, vertical='center', wrap_text=hd)
+                ws.row_dimensions[at[i]].height = 33 if hd else 16.5
+            r = at[hi]
+            for v in P['lines']: r += 1; words(r, v, 'text')
+            r += 1; words(r, P['miss'], 'mis'); r += 1; words(r, P['fin'], 'ans')
+        # the old block leaves the source sheet, so that every formula that stays there is still accounted for
+        i = old + 1
+        while i <= t.max_row and not re.match(r'תרגיל .+\s+\|', str(t.cell(i, 1).value or '')):
+            for x in t[i]:
+                if isinstance(x.value, str) and x.value.startswith('='): x.value = None
+            i += 1
+        r += 2
     return checks
 
 
@@ -405,12 +466,12 @@ def xlsx():
         for r in range(1, ws0.max_row + 1):
             v = ws0.cell(r, 1).value
             if isinstance(v, str):
-                m = re.match(r'תרגיל (N?\d+א?\.\d+)\s+\|', v) or re.match(r'תרגיל בסגנון בחינה (\d)\s+\|', v)
-                if m: st[m.group(1) if '.' in m.group(1) else f'{c}E{m.group(1)}'] = r
+                m = re.match(r'תרגיל (N?\d+א?[.E]\d+)\s+\|', v) or re.match(r'תרגיל בסגנון בחינה (\d)\s+\|', v)
+                if m: st[m.group(1) if re.search('[.E]', m.group(1)) else f'{c}E{m.group(1)}'] = r
         starts[c] = st; order[c] = sorted(st, key=st.get)
         for k in st: titles[k] = re.split(r'\s+\|\s+', ws0.cell(st[k], 1).value, maxsplit=1)[1]
     def block(key):
-        c = OC(key); ws0 = W0[f'שיעור {c}']; a = starts[c][key]; i = order[c].index(key)
+        c = 'N' if key in RES else OC(key); ws0 = W0[f'שיעור {c}']; a = starts[c][key]; i = order[c].index(key)
         b = starts[c][order[c][i + 1]] if i + 1 < len(order[c]) else ws0.max_row + 1
         while b - 1 > a and all(v.value is None for v in ws0[b - 1]): b -= 1
         return c, a, b
@@ -439,6 +500,8 @@ def xlsx():
     for c, P in RELAID.items():
         ws = wb.create_sheet(f'שיעור {c}'); ws.sheet_view.rightToLeft = True
         for k, dim in W0['שיעור 1'].column_dimensions.items(): ws.column_dimensions[k].width = dim.width
+        if c in (8, 9):   # written as sheets: amounts stand in every column, and a narrow one shows them as ###
+            for k in 'CDEFG': ws.column_dimensions[k].width = 16
         r_out = copy_rows(ws, W0['שיעור 1'], 'שיעור 1', 1, 4, 1) + 2
         ws['A1'] = f'פתרונות שיעור {c}: {P["title"]}'
         index.append((ws.title, None, f'שיעור {c}: {P["title"]}', 1))
@@ -500,5 +563,5 @@ def xlsx():
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'all'
-    if what in ('all', 'pdf'): pdfs()
+    if what in ('all', 'pdf'): pdfs(sys.argv[2] if len(sys.argv) > 2 else None)      # 'pdf ex' and 'pdf sol' may run side by side
     if what in ('all', 'xlsx'): xlsx()
