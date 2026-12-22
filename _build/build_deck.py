@@ -60,9 +60,31 @@ if LESSON >= 6:   # Shay, 2026-12-08: a term title may hold a number (״שלב 1
 LABCSS = R('lab.css') if LESSON >= 6 else ''
 if LESSON >= 7:   # Shay, 2026-12-15: a click on any cell explains it beside the sheet
     js += '\n' + R('why7.js'); LABCSS += R('why7.css')
-if LESSON >= 8:   # Shay, 2026-12-15: ״תמצא דרך יצירתית לייצר פדגוגיה מושלמת״: the process strip of lesson 8 on
+if LESSON >= 8:   # Shay, 2026-12-22: exam practice. One question, the stages in words, a large sheet, one explanation box; no effects (content_l8a.py)
+    def _js(a, b):
+        global js
+        assert js.count(a) == 1, a[:60]; js = js.replace(a, b)
+    # the box beside the sheet: the cell, its formula, the same formula in numbers, and one sentence
+    _i = js.index("let o='<div class=\"wa\"><b dir=\"ltr\">'+a+'</b> '+name(a)+'</div>'+(what"); _j = js.index("if(o===last)return;box.innerHTML=o;", _i)
+    js = js[:_i] + "let o=window.__box8(a,name(a),what,raw,val,txt,T.includes(a));" + js[_j:]
+    # a cell of a table is named by its row and its column; a row with one figure keeps its own label only
+    _js("if(!grp&&row&&!num)return;", "if(!grp&&row&&!num&&[...new Set([...Object.keys(W),...T,...V])].filter(x=>rc(x)[1]===r).length<2)return;")
+    _js("c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');", '')
+    _js("bt.innerHTML='📄 גיליון ריק להתנסות'", "bt.textContent='לפתור בגיליון ריק'"); _js('<b>📄 גיליון ריק להתנסות</b>', '<b>פותרים בגיליון ריק</b>')
+    # the blank sheet: the question with its five answers, and each stage already says what to do; two buttons only
+    _js("tip:isIn?", "tip:st.do?st.do:isIn?"); _js("title,tip:", "title:st.do?title.replace(/^שלב \\d+, /,''):title,tip:")
+    _js("'גיליון ריק הוא כמו דף ריק: קודם כותבים את התוויות ואת כותרות הטבלה, כל אחת בתא שלה, ורק אחר כך מספרים ונוסחאות. המיקום חשוב: הבדיקה קוראת כל תוצאה בתא שבו היא אמורה להיות. המיקומים מופיעים ברמז.'", "'כותבים את התוויות ואת כותרות הטבלה. הבדיקה קוראת כל תוצאה בתא שלה, והמיקומים מופיעים ב״הראו״.'")
+    _js("b.querySelector('.mc .q').innerHTML:'')", "b.querySelector('.mc .q').innerHTML+'<div class=\"lab-o\">'+[...b.querySelectorAll('.mc .o')].map(o=>'<span>'+o.innerHTML+'</span>').join('')+'</div>':'')")
+    _js('<div class="lab-bt"><button type="button" data-a="tip">💡 טיפ</button><button type="button" data-a="hint">🔎 רמז</button><button type="button" data-a="skip">⏭ דלגו על השלב</button></div>', '<div class="lab-do">${s.tip}</div><div class="lab-bt"><button type="button" data-a="hint">הראו</button><button type="button" data-a="skip">מלאו את השלב</button></div>')
+    _js("widths:C.widths,", "widths:(w=>{const k=Math.max(1,Math.min(1.7,(640-78*(C.cols-w.length))/w.reduce((a,b)=>a+b,0)));return w.map(x=>Math.round(x*k));})(C.widths),")
+    _js("ov.classList.add('open');update();", "ov.style.setProperty('--rh',Math.min(44,Math.floor(470/C.rows))+'px');ov.style.setProperty('--fs',Math.min(21,C.fs||18)+'px');ov.classList.add('open');update();")
+    _js("'<div class=\"lab-hint\"><b>רמז:</b> '", "'<div class=\"lab-hint\">'")
+    _js("גיליון ריק לגמרי: בונים את הפתרון מאפס. בכל שלב אפשר לבקש <b>טיפ</b>, לראות <b>רמז</b>, או <b>לדלג</b>, והגיליון ימלא את השלב. שלב שהושלם מסומן ב-✔.", "כמו בבחינה: השאלה, חמש תשובות וגיליון ריק. שלב שהושלם מסומן ב-✔. נתקעתם? <b>הראו</b> את הנוסחה, או <b>מלאו את השלב</b>.")
+    _js("bt.title='אותה שאלה, על גיליון ריק לגמרי: עם טיפים, רמזים ואפשרות לדלג על שלבים'", "bt.title='אותה שאלה, על גיליון ריק לגמרי'"); _js("else toast('נכון');", '')
+    _js("'<button data-x=\"step\" class=\"xl-st\">▶ הצעד הבא</button>'", "'<button data-x=\"step\" class=\"xl-st\">הצעד הבא</button>'")
+    js = js.replace("'▶ הצעד הבא'", "'הצעד הבא'").replace("'↺ מההתחלה'", "'מההתחלה'").replace('✔ בדיקה', 'בדיקה')
     js += '\n' + R('l8lab.js'); LABCSS += R('l8lab.css')
-    _a = '<b>צעד ${stepK} מתוך ${cfg.steps.length}:</b> '; assert js.count(_a) == 1; js = js.replace(_a, '')   # the strip above the sheet shows where we are
+    slides_html = re.sub(r'<div class="orb"[^>]*></div>', '', slides_html)
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
         + fonts + base + R('deck.css') + LABCSS + '</style>\n</head>\n<body>\n<div class="stage" id="stage">\n' + slides_html + '\n' + tail

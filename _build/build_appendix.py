@@ -27,6 +27,10 @@ def xfmt(f):
     return ('0' + z + '%') if m.group(1) == 'pct' else ('#,##0' + z)
 
 
+if LESSON >= 8:   # a tab for each exercise, with the stages and a check of each (appendix8.py)
+    exec(R('appendix8.py')); raise SystemExit
+
+
 def layout():
     """Where each question goes: (spec, title row, row offset of its table)."""
     out, r = [], 4

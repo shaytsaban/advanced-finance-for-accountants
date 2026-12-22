@@ -54,10 +54,10 @@ LESSONS = [
       ),
  # Shay, 2026-12-15: portfolio duration and immunization, as rounds of idea, practice in Excel and what we learned (a draft until it is taught)
  dict(k=8, date='22.12.2026', draft=True, h='מח״מ של תיק וחיסון פיננסי',
-      learn=['16 תרגולים באקסל, שלב אחר שלב, בגיליון גדול. מעל כל גיליון פס שמראה את שלבי הפתרון, ולחיצה על שלב ממלאת עד אליו',
-             'הבעיה: ההתחייבות לבדה, הכל ב-Y, הכל ב-X, והקירוב לפי המח״מ מול השינוי בפועל', 'מח״מ של תיק: שתי אגרות חוב, שלוש אגרות חוב, ואג״ח עם קופון',
-             'חיסון פיננסי: ניסוי וטעייה, המשקלים, בדיקה בשלוש תשואות, התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה אג״ח קונים',
-             'סיכום: הכלים של השיעור בטבלה אחת, וטעויות נפוצות', 'לתרגול נוסף: מק״מ וצמיתה בתיק, ובדיקת הצעה של בית השקעות'],
+      learn=['16 תרגילים אמריקאיים. בכל תרגיל שאלה אחת, חמש תשובות, שלבי הפתרון במילים, וגיליון שפותרים בו שלב אחר שלב',
+             'התחייבות מול ריבית: ההתחייבות לבדה, אג״ח ארוכה מולה, אג״ח קצרה מולה, והקירוב לפי המח״מ המתואם', 'מח״מ של תיק: לפי שווי, לפי יחידות ומחיר, ומח״מ של אג״ח עם קופון',
+             'חיסון פיננסי: איזה תיק מחסן, כמה להשקיע בכל אג״ח, בדיקה שהחיסון עובד, התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה יחידות קונים',
+             'סיכום: ממילות השאלה אל הנוסחה, וטעויות נפוצות', 'תרגול נוסף, בלי לראות את השלבים מראש: מק״מ ואג״ח צמיתה בתיק, ובדיקת הצעה'],
       ),
 ]
 
@@ -68,6 +68,9 @@ CLS = '''<a class="lk x" href="{f}" download><span class="e">📊</span><span><b
 SUMG = '''<div class="grp"><h5>2. אחרי השיעור, לחזרה</h5><div class="links">
 <a class="lk s" href="lectures/lecture-{k}/summary.pdf"><span class="e">📄</span><span><b>סיכום השיעור (PDF)</b><span class="d">כל תוכן המצגת במסמך אחד: הגדרות, השאלות והפתרון שלהן בגיליון, ומילון מושגים.</span></span></a>
 </div></div>'''
+# from lesson 8: a tab for each exercise (appendix8.py)
+APPX8 = '''<a class="lk x" href="materials/lesson-{k}-appendix.xlsx" download><span class="e">📊</span><span><b>אקסל תרגילי השיעור</b><span class="d">לשונית לכל תרגיל: השאלה, חמש התשובות, טבלה ריקה ושלבי הפתרון, עם בדיקה ליד כל שלב. הפתרון המלא בלשונית נפרדת.</span></span></a>
+'''
 APPX = '''<a class="lk x" href="materials/lesson-{k}-appendix.xlsx" download><span class="e">📊</span><span><b>אקסל תרגילי השיעור</b><span class="d">כל שאלות המצגת, לעבודה ב-Excel בלי המצגת. גיליון ״ללא פתרון״ עם תבנית לכל שאלה, וגיליון ״עם פתרון״.</span></span></a>
 '''
 
@@ -107,7 +110,7 @@ def card(L):
 <div><h4>חומרי השיעור</h4>
 <div class="grp"><h5>1. בשיעור</h5><div class="links">
 <a class="lk p" href="lectures/lecture-{k}/presentation.html"><span class="e">🖥️</span><span><b>מצגת השיעור{' (טיוטה)' if L.get('draft') else ''}</b><span class="d">{'טיוטה: תעודכן לפי ההספק במפגש. ' if L.get('draft') else ''}המצגת שבה עובדים בשיעור: {n(NS)} שקפים{SX}.</span></span></a>
-{APPX.format(k=k)}{CLS.format(f=L['cls'], k=k) if L.get('cls') else ''}</div></div>
+{(APPX8 if k >= 8 else APPX).format(k=k)}{CLS.format(f=L['cls'], k=k) if L.get('cls') else ''}</div></div>
 {SUMG.format(k=k)}
 <div class="grp"><h5>3. תרגילי בית</h5><div class="links">
 <a class="lk p" href="lectures/lecture-{k}/exercises-{k}.pdf" target="_blank" rel="noopener"><span class="e">📝</span><span><b>תרגילי הבית (PDF)</b><span class="d">{L['hw']}. רק התרגילים של השיעור הזה.</span></span></a>

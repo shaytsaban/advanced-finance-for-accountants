@@ -40,7 +40,7 @@ R.bidiM={checked:0,bad:[]};D.slides.forEach((s,i)=>{D.show(i);D.setAll(s,true);s
 D.slides.forEach((s,i)=>{const nb=[...s.querySelectorAll('.sheet')].reduce((t,x)=>t+(x.__api&&x.__api.buildCount?x.__api.buildCount():0),0);[...s.querySelectorAll('.sheet')].forEach(x=>x.__api&&x.__api.built&&x.__api.built()&&0);const g=D.groups(s).length+nb;D.show(i);let c=0;while(D.pending(s).length&&c<60){D.next();c++;}if(c!==g||D.cur()!==i)R.reveal.push({id:s.id,g,c});let b=0;const anyBuilt=()=>[...s.querySelectorAll('.sheet')].some(x=>x.__api&&x.__api.built&&x.__api.built()>0);while((D.groups(s).some(x=>x[0].classList.contains('show'))||anyBuilt())&&b<60){D.prev();b++;}if(b!==g||D.cur()!==i)R.reveal.push({id:s.id,back:b,g});});
 D.show(0);let k=0;while(D.cur()<D.slides.length-1&&k<2000){D.next();k++;}R.walked=[k,D.cur()];
 // mc
-document.querySelectorAll('.mc').forEach(m=>{const a=+m.dataset.a,os=[...m.querySelectorAll('.o')],w=m.querySelector('.w');D.go(m.closest('.slide').id);const wrong=(a+1)%os.length;os[wrong].click();let ok=os[wrong].classList.contains('bad')&&os[a].classList.contains('ok')&&getComputedStyle(w).display!=='none';m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));os[a].click();ok=ok&&os[a].classList.contains('ok')&&!os[wrong].classList.contains('bad');m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));R.mc.push(ok?1:m.id);});
+document.querySelectorAll('.mc').forEach(m=>{const a=+m.dataset.a,os=[...m.querySelectorAll('.o')],w=m.querySelector('.w')||m.closest('.act').querySelector('.xfb .w');D.go(m.closest('.slide').id);const wrong=(a+1)%os.length;os[wrong].click();let ok=os[wrong].classList.contains('bad')&&os[a].classList.contains('ok')&&getComputedStyle(w).display!=='none';m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));os[a].click();ok=ok&&os[a].classList.contains('ok')&&!os[wrong].classList.contains('bad');m.classList.remove('done');os.forEach(o=>o.classList.remove('ok','bad'));R.mc.push(ok?1:m.id);});
 const A=(id,kind,ok,more)=>R.act.push({id,kind,ok:!!ok,...more});
 const q=(s,r=document)=>r.querySelector(s),qq=(s,r=document)=>[...r.querySelectorAll(s)];const XLA=window.__XL;
 // sorter
@@ -63,7 +63,7 @@ qq('.xlq').forEach(b=>{D.go(b.closest('.slide').id);const C=JSON.parse(b.dataset
  if(C.hints){C.hints.forEach(()=>{btn('hint').click();loose(q('.xl-fb',b),b.id+' hint');});ok=ok&&!!q('.xl-tip',b);measure(b.closest('.slide'),99,'xl-hint');}
  if(C.remind){btn('remind').click();loose(q('.xl-fb',b),b.id+' remind');}
  if(C.remind){btn('remind').click();ok=ok&&!!q('.xl-tip',b);}
- btn('part').click();ok=ok&&C.partial.every(a=>api.raw(a)===C.solution[a]);clear();
+ if(C.partial){btn('part').click();ok=ok&&C.partial.every(a=>api.raw(a)===C.solution[a]);clear();}
  C.targets.forEach(a=>api.put(a,C.solution[a]));btn('check').click();ok=ok&&q('.xl-ok',b)!==null&&h.dataset.solved==='1';
  const errs=qq('td.e',b).length;ok=ok&&!errs;measure(b.closest('.slide'),99,'xl-solved');
  const svg=q('svg.xlc',b);if(svg)ok=ok&&svg.querySelectorAll('polyline').length>=1;

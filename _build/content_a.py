@@ -50,8 +50,8 @@ LMETA = {
          next_h='מח״מ של תיק וחיסון פיננסי', next_t='איך מגינים על התחייבות עתידית מפני שינוי בריבית: הבעיה בגיליון, מח״מ של תיק, שתי הדרישות של חיסון והמנוף, ובדיקה שהחיסון עובד. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.'),
  # Shay, 2026-12-15: ״את כל החומר משלב החיסונים צפונה תעביר למפגש הבא״, and the next lesson is built in full, by every rule learned so far, as a draft (״טיוטה״)
  8: dict(date='22.12.2026', draft=True, h1=('מח״מ של תיק', 'וחיסון פיננסי'), title='מח״מ של תיק וחיסון פיננסי',
-         sub='איך מגינים על התחייבות עתידית מפני שינוי בריבית. 16 תרגולים באקסל, שלב אחר שלב: הבעיה, מח״מ של תיק, החיסון עצמו, ובדיקה שהוא עובד.', chip='כל תרגול שלב אחר שלב, עם הסבר לכל תא',
-         cover='16 תרגולים באקסל, שלב אחר שלב. הבעיה: ההתחייבות, הכל באג״ח ארוכה, הכל באג״ח קצרה, והקירוב לפי המח״מ. מח״מ של תיק: שתי אגרות חוב, שלוש, ואג״ח עם קופון. חיסון פיננסי: ניסוי וטעייה, המשקלים, בדיקה בשלוש תשואות, התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה אג״ח קונים. לתרגול נוסף: מק״מ וצמיתה בתיק, ובדיקת הצעה.',
+         sub='איך מגינים על התחייבות עתידית מפני שינוי בריבית. 16 תרגילים אמריקאיים, וכל אחד נפתר באקסל שלידו, שלב אחר שלב.', chip='שאלה אחת, חמש תשובות, פתרון בשלבים',
+         cover='16 תרגילים אמריקאיים, וכל אחד נפתר באקסל, שלב אחר שלב. התחייבות מול ריבית: ההתחייבות לבדה, אג״ח ארוכה, אג״ח קצרה, והקירוב לפי המח״מ המתואם. מח״מ של תיק: לפי שווי, לפי יחידות ומחיר, ומח״מ של אג״ח עם קופון. חיסון פיננסי: איזה תיק מחסן, כמה להשקיע בכל אג״ח, בדיקה שהחיסון עובד, התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה יחידות קונים. סיכום: ממילות השאלה אל הנוסחה.',
          next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 8, פרק 8 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
@@ -348,7 +348,7 @@ WHYBOX = '<div class="card why7"><b class="wh">לחצו על תא בגיליון
 
 
 def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None, remind=None, partial=None, chart=None, values=False, done='', extra='',
-            fmt=None, traps=None, allow=None, r0=1, maxh=None, tol=None, need=None, needMsg=None, xname=None, xtitle=None, steps=None, side=False, title='', signMsg=None, qtext=None, build=None, recap=None, why=None):
+            fmt=None, traps=None, allow=None, r0=1, maxh=None, tol=None, need=None, needMsg=None, xname=None, xtitle=None, steps=None, side=False, title='', signMsg=None, qtext=None, build=None, recap=None, why=None, plain=False):
     """The live sheet itself. side=True: the sheet sits beside a question, and its feedback goes under the question (an element .xfb)."""
     fmt = fmt or {}
     # Shay, 2026-11-03: the sheet holds no number of the solution. Every number of the question (and every period number) is typed by the student,
@@ -412,11 +412,13 @@ def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None
     cfgd = dict(rows=rs + ((1 if rs < 12 else 0) if BIG else 14), cols=cs + pad_c, widths=widths, data={k: str(v) for k, v in data.items()}, targets=targets, solution=sol, headRows=head, inputs=[], fmt=fmt, solFmt=fmt,
                 hints=[TX(FXW(x)) for x in (hints or ['קראו שוב את כותרת העמודה, וכתבו את החישוב במילים לפני הנוסחה.'])], remind=TX(FXW(remind or '')), partial=partial or targets[:1], values=values, done=TX(FXW(done)))
     if not remind: cfgd.pop('remind')
+    if plain:   # Shay, 2026-12-22: ״מפריע לי שהרוב הוא עם פירוטכניקות״. The stages beside the sheet are the hint, so the buttons are: next step, check, full solution
+        for _k in ('hints', 'partial'): cfgd.pop(_k)
     if traps: cfgd['traps'] = {a: [[f, TX(FXW(m))] for f, m in L] for a, L in traps.items()}
     if allow is not None: cfgd['allow'] = allow
     if r0 > 1: cfgd['r0'] = r0
     if BIG:
-        rh = min(52, 418 // cfgd['rows']); cfgd['rh'] = rh; cfgd['fs'] = round(min(24, max(16.6, rh * .56), 17 * 760 / (sum(widths) + 10)), 1)
+        rh = min(52, 386 // cfgd['rows']); cfgd['rh'] = rh; cfgd['fs'] = round(min(24, max(16.6, rh * .56), 17 * 760 / (sum(widths) + 10)), 1)
     cfgd['maxh'] = maxh or 2000   # the real height is fitted to the slide at runtime
     if tol is not None: cfgd['tol'] = tol
     if signMsg: cfgd['signMsg'] = TX(signMsg)
