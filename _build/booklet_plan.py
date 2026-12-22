@@ -38,15 +38,20 @@ RELAID = {
          groups=[('הקירוב: שינוי קטן מול שינוי גדול', ['N7.1']),
                  ('תכונות המח״מ: קופון, תשואה ואפס קופון', ['5א.3', '5א.10']),
                  ('מקרי קצה: המח״מ של מק״מ ושל אג״ח צמיתה', ['N7.2', 'N7.3'])], exams=[]),
- # Shay, 2026-12-15: portfolio duration and immunization are lesson 8, in its order: portfolio duration, then immunization from the requirements to
- # the units to buy, then the hard cases (two payments, part of the portfolio already held, checking a proposal), and the two exam-style exercises.
- 8: dict(title='מח״מ של תיק וחיסון פיננסי',
-         groups=[('מח״מ של תיק: ממוצע משוקלל לפי שווי', ['5א.4']),
-                 ('חיסון פיננסי: הדרישות, המשקלים והסכומים', ['5א.7', '5א.5', '5א.12']),
-                 ('חיסון מורכב: שני תשלומים, תיק קיים ובדיקת הצעה', ['5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
+ # Shay, 2026-12-15: portfolio duration and immunization are lesson 8. Shay, 2026-12-22, after the lesson: it stopped at slide 13, the two requirements
+ # (which portfolio immunizes). Chapter 8 is intensive practice of what was taught, and of nothing else: twelve new exercises (booklet_new8.py) beside the
+ # two of the original booklet that fit. The immunization weights, the units, the hard cases and the two exam-style exercises are chapter 9.
+ 8: dict(title='התחייבות מול ריבית, מח״מ של תיק ושתי דרישות החיסון',
+         groups=[('התחייבות ואג״ח שמולה כשהתשואה משתנה', ['N8.1', 'N8.2', 'N8.3', 'N8.4', 'N8.5']),
+                 ('השינוי המשוער לפי המח״מ המתואם', ['N8.6', 'N8.7']),
+                 ('מח״מ של תיק ושל אג״ח עם קופון', ['N8.8', 'N8.9', 'N8.10', '5א.4']),
+                 ('חיסון פיננסי: שתי הדרישות', ['5א.7', 'N8.11', 'N8.12'])], exams=[]),
+ 9: dict(title='משקלי החיסון, הסכומים והיחידות',
+         groups=[('משקלי החיסון: כמה להשקיע, והאם זה עובד', ['N9.1', '5א.5', 'N9.2', '5א.12']),
+                 ('חיסון מורכב: תיק קיים, שני תשלומים ובדיקת הצעה', ['N9.3', '5א.14', '5א.15'])], exams=['5אE1', '5אE2']),
 }
 # the chapters after them keep their content and move one lesson forward: old label -> new label
-SHIFT = [('5', '9'), ('6', '10'), ('7', '11'), ('9', '13')]   # Shay, 2026-12-15: immunization took lesson 8, so these move one more lesson
+SHIFT = [('5', '10'), ('6', '11'), ('7', '12'), ('9', '14')]   # Shay, 2026-12-22: immunization takes lessons 8 and 9, so these move one more lesson
 # a lesson whose homework also takes a whole moved chapter: lesson -> new labels of those chapters
 EXTRA = {}
 

@@ -4,6 +4,7 @@
 # Chapters 1 to 4 are cut exercise by exercise and renumbered; later chapters keep their pages and move one lesson forward.
 # Run: python3 build_booklet.py            (all)      python3 build_booklet.py pdf | xlsx
 import copy, os, re, shutil, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 import fitz
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
@@ -16,8 +17,8 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 FONTS = os.path.join(ROOT, '..', 'iit-build', 'fonts')
 FB, FR = os.path.join(FONTS, 'davidbd.ttf'), os.path.join(FONTS, 'david.ttf')
 FONT = {True: fitz.Font(fontfile=FB), False: fitz.Font(fontfile=FR)}
-LESSON_FILES = [1, 2, 3, 4, 5, 6, 7, 8]     # lessons that have a card on the site
-TAUGHT = 7                                # the last lesson taught: the chapters up to it follow what was taught; the next one follows the draft
+LESSON_FILES = [1, 2, 3, 4, 5, 6, 7, 8, 9]     # lessons that have a card on the site
+TAUGHT = 8                                # the last lesson taught: the chapters up to it follow what was taught; the next one follows the draft
 TOP, BOT = 72, 772              # the body of a page, between the running header and the page number
 OLD = sorted({OC(k) for k in NEW})   # chapters of the original that are cut into pieces, by label: '1' to '4', and '5א'; 'N' = the new exercises
 HEB = re.compile(r'[֐-׿]')
@@ -230,6 +231,14 @@ def build_pdf(kind):
     A = {c: anchors(src, c, first[c], nxt[c] - 1) for c in OLD if c != 'N'}
     made = []   # the rendered new exercises, kept open while their pages are placed
     prepare(src, first, nxt)
+    if kind != 'ex':   # Shay, 2026-12-22: the balance sheet of 100 against 100 is not in the lesson as it was taught; the solution points at the exercises that are
+        for pg in src:
+            for r in pg.search_for('100/100'):
+                x1, base = 512.5, r.y1 - 2.9; sp = next(s for b in pg.get_text('dict')['blocks'] for l in b.get('lines', []) for s in l['spans'] if '100/100' in s['text']); base = sp['origin'][1]
+                x0 = pg.search_for('כשהמח״מים')[0].x1 if pg.search_for('כשהמח״מים') else r.x0 - 48
+                t = 'כמו בתרגילים 2 ו-3 במצגת השיעור:'; vis = ''.join(reversed(t)); w = FONT[False].text_length(vis, fontsize=sp['size']); fs = sp['size'] * min(1, (x1 - x0 - 3) / w)
+                pg.add_redact_annot(fitz.Rect(x0 + .5, sp['bbox'][1] + 1, x1 + 1, sp['bbox'][3] - 1), fill=(1, 1, 1)); pg.apply_redactions(images=0, graphics=0)
+                pg.insert_text((x1 - FONT[False].text_length(vis, fontsize=fs), base), vis, fontsize=fs, fontname='dvx', fontfile=FR)
     W, Hh = src[0].rect.width, src[0].rect.height
     ban = banners(kind)
     body = fitz.open(); toc = []; rng = {}
@@ -238,6 +247,8 @@ def build_pdf(kind):
         pg = body.new_page(width=W, height=Hh)
         pg.show_pdf_page(fitz.Rect(0, 40, W, TOP), src, strip_page, clip=fitz.Rect(0, 40, W, TOP))
         return pg
+    with ThreadPoolExecutor(3) as ex:   # the new exercises are rendered side by side
+        ks = [k for P in RELAID.values() for _, it in P['groups'] for k in it if OC(k) == 'N']; pre = dict(zip(ks, ex.map(lambda k: render(k, kind), ks)))
     count = 0
     for c, P in RELAID.items():
         page = newpage(); p0 = body.page_count - 1
@@ -249,7 +260,7 @@ def build_pdf(kind):
         for key in keys:
             oc = OC(key)
             if oc == 'N':   # a new exercise: rendered in the booklet's layout, its number drawn at the left of ״תרגיל״ like a renumbered header
-                nd = render(key, kind); made.append(nd)
+                nd = pre[key]; made.append(nd)
                 sp = word_span(nd[0]); put(nd[0], sp['bbox'][0] - 3.2, sp['origin'][1], NEW[key], 12.5)
                 segs = [(nd, p, TOP - 2, content_bottom(nd[p], TOP - 2, BOT)) for p in range(nd.page_count)]
                 segs = [x for x in segs if x[3]]
@@ -271,8 +282,8 @@ def build_pdf(kind):
     return src, body, toc, rng, first
 
 
-OLD_TITLES = {'9': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',   # by the new label (SHIFT)
-              '10': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '11': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '13': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
+OLD_TITLES = {'10': 'אג״ח צמודות: מדד ודולר, ריאלי מול נומינלי, חילוץ תשואה והתאמות זמן',   # by the new label (SHIFT)
+              '11': 'תמחור מניות: מודל הדיבידנדים והצמיחה, תשואת דיבידנד, מכפיל רווח ו-PVGO', '12': 'תמחור מניות, יישומים: מכפיל ענפי, PVGO, תשואת דיבידנד, צמיחה משתנה ודיבידנד רבעוני', '14': 'מודיליאני ומילר: מבנה ההון ושווי החברה'}
 
 
 def pdfs():
@@ -315,6 +326,7 @@ def new_sheet(W0):
              th=t.cell(a + 8, 2), tl=t.cell(a + 9, 2), td=t.cell(a + 9, 3), tlb=t.cell(a + 14, 2), tdb=t.cell(a + 14, 3), res=t.cell(a + 15, 4), mis=t.cell(a + 16, 1), ans=t.cell(a + 17, 1))
     assert T['hdr'].fill.fgColor.rgb == 'FFFCE4D6' and T['res'].fill.fgColor.rgb == 'FFFFFF00' and str(T['ans'].value).startswith('התשובה') and T['th'].value == 'עיתוי t', 'the template block moved'
     FMT = {'num': '#,##0.00;(#,##0.00)', 'pct': '0.00%;(0.00%)', 'num4': '0.0000;(0.0000)', 'int': '#,##0'}   # negatives in parentheses
+    XF = lambda f: (lambda z: f'{z};({z})')(('#,##0' if f[0] == 'n' else '0') + ('.' + '0' * int(f[-1]) if f[-1] != '0' else '') + ('%' if f[0] == 'p' else ''))
     ws = W0.create_sheet('שיעור N'); ws.sheet_view.rightToLeft = True
     for k, dim in t.column_dimensions.items(): ws.column_dimensions[k].width = dim.width
     def put_cell(r, col, v, tpl, fmt=None, merge=None):
@@ -328,13 +340,35 @@ def new_sheet(W0):
         a0 = r
         put_cell(r, 1, f'תרגיל {key}  |  {X["title"]}', T['hdr'], merge=10); ws.row_dimensions[r].height = 19.5
         sub = lambda v: re.sub(r'\{(\d+)\}', lambda m: str(a0 + 1 + int(m.group(1))), v) if isinstance(v, str) else v
+        if 'grid' in X:   # an exercise written as a sheet (booklet_new8.py): the same cells as in the solution, then the stages in words
+            G = X['grid']
+            def long_text(r, v, kind):
+                c = put_cell(r, 1, v, T[kind], merge=10); c.alignment = Alignment(horizontal='right', readingOrder=2, vertical='top', wrap_text=True); ws.row_dimensions[r].height = 16.5 * (1 + len(v) // 105)
+            r += 1; long_text(r, f'נתון: {X["story"]}', 'text'); r += 1; long_text(r, f'נדרש: {X["ask"]}', 'text')
+            off = r
+            shift = lambda f: re.sub(r'(\$?[A-G]\$?)(\d+)', lambda m: m[1] + str(int(m[2]) + off), f)
+            for i in range(1, G['rows'] + 1):
+                hd = isinstance(G['data'].get(f'B{i}'), str)      # a header row of a table
+                for col, c in enumerate('ABCDEFG', 1):
+                    a = f'{c}{i}'
+                    if a in G['sol']:
+                        x = put_cell(off + i, col, shift(G['sol'][a]), T['res'], XF(G['fmt'][a])); checks.append((key, a, f'{c}{off + i}', round(G['v'][a], 4)))
+                        x.alignment = Alignment(horizontal='right', readingOrder=2)
+                    elif a in G['data']:
+                        v = G['data'][a]; num = isinstance(v, (int, float))
+                        x = put_cell(off + i, col, v, T['th'] if hd else T['inp'] if num else T['label'], XF(G['fmt'][a]) if num else 'General'); x.alignment = Alignment(horizontal='right', readingOrder=2, vertical='center', wrap_text=hd)
+                ws.row_dimensions[off + i].height = 33 if hd else 16.5
+            r = off + G['rows']
+            for v in X['steps']: r += 1; long_text(r, v, 'text')
+            r += 1; long_text(r, X['miss'], 'mis'); r += 1; long_text(r, X['fin'], 'ans')
+            r += 2; continue
         for k, row in enumerate(X['rows']):
             r = a0 + 1 + k
             if len(row) == 1:
                 kind = 'step' if row[0].startswith('שלב') else 'mis' if row[0].startswith('מסיחים') else 'ans' if row[0].startswith('התשובה') else 'text'
                 c = put_cell(r, 1, row[0], T[kind], merge=10)
                 long = len(row[0]) > 100
-                if long: c.alignment = Alignment(horizontal='right', vertical='top', wrap_text=True)
+                if long: c.alignment = Alignment(horizontal='right', readingOrder=2, vertical='top', wrap_text=True)
                 ws.row_dimensions[r].height = (15 if kind == 'mis' else 16.5) * (2 if long else 1)
             elif row[-1] in ('hdr', 'row'):
                 _, b, cc, dd, how = row
@@ -359,6 +393,10 @@ def new_sheet(W0):
 
 def xlsx():
     W0 = load_workbook(os.path.join(SRC, 'afm-solutions.xlsx'))
+    for ws in W0:
+        for row in ws.iter_rows():
+            for c in row:
+                if isinstance(c.value, str) and '100/100' in c.value: c.value = c.value.replace('כמו במאזן 100/100 בהרצאה:', 'כמו בתרגילים 2 ו-3 במצגת השיעור:'); assert '100/100' not in c.value
     checks = new_sheet(W0)
     src0 = os.path.join(tempfile.mkdtemp(dir=os.environ.get('TMPDIR')), 'afm-solutions.xlsx'); W0.save(src0)   # the source with the new sheet: the reference for the check
     starts, order, titles = {}, {}, {}

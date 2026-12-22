@@ -126,7 +126,7 @@ body = ''
 for s in parts[None]:
     pass
 front = ''.join(f'<h3>{TX(s["h"])}</h3>{s["body"]}' for s in SL if s['kind'] == 'slide' and s['part'] is None)
-body += f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>'
+body += f'<section class="part"><h1>לפני שמתחילים</h1>{front}</section>' if front else ''
 for n in range(1, TOTAL_PARTS + 1):
     op = next(s for s in parts[n] if s['kind'] == 'opener')
     inner = f'<p class="pq">{TX(op["q"])}</p>' + (f'<p>{TX(op["note"])}</p>' if op.get('note') else '') + '<ul class="pl">' + ''.join(f'<li>{TX(x)}</li>' for x in op['learn']) + '</ul>'

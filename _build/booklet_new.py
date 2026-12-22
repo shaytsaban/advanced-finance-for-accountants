@@ -184,6 +184,8 @@ NEWX = {
          ('מסיחים: א = המח״מ סופי, 21; ב = 21 הוא המח״מ, לא המתואם; ד = בפועל 25%; ה = בפועל 28.57%.',), ('התשובה: ג. לפי המח״מ המתואם, ירידה של כ-40%',)]),
 }
 
+from booklet_new8 import EXTRA8
+NEWX.update(EXTRA8)   # chapters 8 and 9: written as sheets (booklet_new8.py)
 LETTERS = 'אבגדה'
 DLF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'micro-booklet-build')   # David Libre, the font of the original booklet
 import matplotlib
@@ -205,6 +207,9 @@ table.t{margin:0 auto 8pt}th,td{border:.7pt solid #000;padding:2pt 9pt;text-alig
 .xcap{font-weight:700;font-size:10.5pt;margin:4pt 11.5pt 2pt 0}table.xl{margin:0 8pt 6pt 0}table.xl td,table.xl th{text-align:right}td.a{direction:ltr;text-align:left!important}td.tot{font-weight:700;text-align:center!important}
 h4{font-size:12pt;margin:8pt 0 1pt}.solh{font-weight:700;font-size:12.5pt;border-bottom:.7pt solid #000;padding:2pt 0 3pt;margin-bottom:7pt}
 .ans{border:1.2pt solid #000;display:inline-block;padding:3pt 9pt;font-weight:700;margin:10pt 0 6pt}
+.cmp{line-height:15pt}.cmp p{margin:0 0 2pt}.cmp h4{margin:3pt 0 0}.cmp .solh{margin-bottom:3pt}.cmp .ans{margin:4pt 0 3pt}.cmp ul.why{line-height:14.2pt;margin-top:2pt}.cmp table.xf{margin:1pt 8pt 2pt 0}.cmp table.xf td{padding:1.2pt 8pt}.cmp table.xs td{padding:1.1pt 6pt;line-height:12.6pt}
+table.xf{margin:2pt 8pt 3pt 0;font-size:11pt}table.xf td{text-align:right;padding:2pt 8pt}table.xf td.c{font-weight:700;background:#f0f0f0;direction:ltr}table.xf td.fx{direction:ltr;text-align:left;font-family:"Courier New",monospace;font-size:10pt;min-width:120pt}table.xf td.v{font-weight:700}
+table.xs{margin:0 0 6pt 0;font-size:10pt;line-height:13.5pt}table.xs th{background:#e8e8e8;font-weight:400;font-size:9pt;padding:1pt 5pt}table.xs td{text-align:right;padding:2pt 6pt;height:12pt;border-color:#888}table.xs td.y{background:#fff2b3;font-weight:700}
 ul.why .n{white-space:nowrap}ul.why{margin:2pt 0 0;padding-right:17pt;font-size:11pt;line-height:17pt;text-align:right}'''
 
 
@@ -214,7 +219,7 @@ def html(key, kind):
     ex = (f'<div class="blk"><div class="hd"><div class="r"><span class="w">תרגיל</span><span class="gap"></span><span class="t">{X["title"]}</span></div>'
           f'<div class="l"><span>רמת קושי <span class="st">{stars}</span></span><span class="toc">לתוכן העניינים</span></div></div>{X["ex"]}'
           '<ol class="o">' + ''.join(f'<li><b class="k">{LETTERS[i]}.</b>{o}</li>' for i, o in enumerate(X['opts'])) + '</ol></div>')
-    sol = ('' if kind == 'ex' else f'<div class="blk sb"><div class="solh">פתרון</div>{X["sol"]}<div class="ans">התשובה הנכונה: {X["ans"]}</div>'
+    sol = ('' if kind == 'ex' else f'<div class="blk sb{" cmp" if "grid" in X else ""}"><div class="solh">פתרון</div>{X["sol"]}<div class="ans">התשובה הנכונה: {X["ans"]}</div>'
            '<ul class="why">' + ''.join(f'<li>{w}</li>' for w in X['why']) + '</ul></div>')
     return f'<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{ex}{sol}</body></html>'
 

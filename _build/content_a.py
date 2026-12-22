@@ -7,7 +7,7 @@ COURSE = 'מימון מתקדם לחשבונאים'
 INST = 'המכללה למנהל · מסלול חשבונאות'
 SEM = 'סמסטר א׳ תשפ״ז'
 LESSON = globals().get('LESSON', 1)
-TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 3, 8: 5}[LESSON]
+TOTAL_PARTS = {1: 4, 2: 4, 3: 6, 4: 4, 5: 5, 6: 4, 7: 3, 8: 6, 9: 5}[LESSON]
 # per lesson: deck title, subtitle, chips, cover line and the next meeting. The first meeting date is not in the source files.
 # Shay, 2026-11-03: lesson 1 ended before amortizing bonds. From that slide on, the content is lesson 2.
 LMETA = {
@@ -48,11 +48,17 @@ LMETA = {
          sub='תרגול אינטנסיבי באקסל, בסבבים: מושג אחד, שקף אחד שמבהיר אותו, תרגול צעד אחר צעד, ומה למדנו. כך משלימים את הקירוב, את תכונות המח״מ ואת מקרי הקצה, ובסוף פותרים שאלה מסכמת על אג״ח צמיתה, טענה אחר טענה.', chip='שמונה תרגולים באקסל, שאלה מסכמת בשלושה גיליונות ותרגיל אמריקאי',
          cover='הקירוב: הנוסחה בשקף אחד, שלושה תרגולים באקסל (התשואה עולה, התשואה יורדת, שינוי קטן מול גדול), ומה למדנו. תכונות המח״מ: קופון, תשואה ואפס קופון, בשלושה תרגולים. מקרי קצה: מק״מ ואג״ח צמיתה, בשני תרגולים. שאלה מסכמת מהשיעור: אג״ח צמיתה של דוד גוילבאם בשלוש טענות, גיליון לכל טענה. בכל גיליון, לחיצה על תא מציגה בצד את ההסבר שלו.',
          next_h='מח״מ של תיק וחיסון פיננסי', next_t='איך מגינים על התחייבות עתידית מפני שינוי בריבית: הבעיה בגיליון, מח״מ של תיק, שתי הדרישות של חיסון והמנוף, ובדיקה שהחיסון עובד. לפני המפגש: תרגילי הבית של שיעור 7, פרק 7 בקובץ התרגילים.'),
- # Shay, 2026-12-15: ״את כל החומר משלב החיסונים צפונה תעביר למפגש הבא״, and the next lesson is built in full, by every rule learned so far, as a draft (״טיוטה״)
- 8: dict(date='22.12.2026', draft=True, h1=('מח״מ של תיק', 'וחיסון פיננסי'), title='מח״מ של תיק וחיסון פיננסי',
-         sub='איך מגינים על התחייבות עתידית מפני שינוי בריבית. 16 תרגילים אמריקאיים, וכל אחד נפתר באקסל שלידו, שלב אחר שלב.', chip='שאלה אחת, חמש תשובות, פתרון בשלבים',
-         cover='16 תרגילים אמריקאיים, וכל אחד נפתר באקסל, שלב אחר שלב. התחייבות מול ריבית: ההתחייבות לבדה, אג״ח ארוכה, אג״ח קצרה, והקירוב לפי המח״מ המתואם. מח״מ של תיק: לפי שווי, לפי יחידות ומחיר, ומח״מ של אג״ח עם קופון. חיסון פיננסי: איזה תיק מחסן, כמה להשקיע בכל אג״ח, בדיקה שהחיסון עובד, התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה יחידות קונים. סיכום: ממילות השאלה אל הנוסחה.',
-         next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 8, פרק 8 בקובץ התרגילים.')}[LESSON]
+ # Shay, 2026-12-15: ״את כל החומר משלב החיסונים צפונה תעביר למפגש הבא״. 2026-12-22, after the lesson: it stopped at slide 13 (which portfolio immunizes).
+ # The lesson is final: the deck is cut there, then an animated summary, ten animated exercises for self study and an appendix on why we multiply
+ 8: dict(date='22.12.2026', h1=('מח״מ של תיק', 'ושתי דרישות החיסון'), title='מח״מ של תיק ושתי דרישות החיסון',
+         sub='מה קורה להתחייבות ולאג״ח שמולה כשהריבית משתנה, מה המח״מ של תיק, ואיך יודעים שתיק מחסן. שמונה תרגילים מהשיעור, סיכום מונפש, ועשרה תרגילים מונפשים ללימוד עצמי.', chip='סיכום מונפש ונספח מאויר',
+         cover='התחייבות מול ריבית: ההתחייבות לבדה, אג״ח ארוכה, אג״ח קצרה, והשינוי המשוער לפי המח״מ המתואם. מח״מ של תיק: לפי שווי, לפי יחידות ומחיר, ומח״מ של אג״ח עם קופון. חיסון פיננסי: שתי הדרישות, ואיזה תיק מחסן. סיכום הנוסחאות, הכלים והשלבים. עשרה תרגילים ללימוד עצמי עם פתרון מלא. נספח: למה כופלים לפני שמחלקים.',
+         next_h='משקלי החיסון', next_t='היום בדקנו אם תיק מחסן. במפגש הבא נחשב לבד כמה להשקיע בכל אג״ח כדי שהתיק יחסן, ונבדוק שזה עובד. לפני המפגש: תרגילי הבית של שיעור 8, פרק 8 בקובץ התרגילים.'),
+ # Shay, 2026-12-22: ״את היתר תדחף לשיעור הבא״: the immunization weights and everything after them. Indexed bonds move one more lesson
+ 9: dict(date='29.12.2026', draft=True, h1=('חיסון פיננסי:', 'כמה להשקיע בכל אג״ח'), title='חיסון פיננסי: משקלי החיסון',
+         sub='ידועות שתי הדרישות. עכשיו מחשבים כמה להשקיע בכל אג״ח כדי לעמוד בשתיהן, בודקים שהחיסון עובד, ומתקנים תיק קיים. כל תרגיל נפתר באקסל שלידו, שלב אחר שלב.', chip='שאלה אחת, חמש תשובות, פתרון בשלבים',
+         cover='משקלי החיסון: כמה להשקיע בכל אג״ח, בדיקה שהחיסון עובד, ומשקל כשהמח״מ לא עגול. התחייבות בשני תשלומים, תיקון של תיק קיים, וכמה יחידות קונים. תרגול נוסף: תיק של מק״מ ואג״ח צמיתה, ובדיקת הצעה. סיכום: ממילות השאלה אל הנוסחה.',
+         next_h='אג״ח צמודות למדד ולדולר', next_t='ריאלי מול נומינלי, מחיר אג״ח צמודה, חילוץ תשואה ריאלית והתאמות זמן. לפני המפגש: תרגילי הבית של שיעור 9, פרק 9 בקובץ התרגילים.')}[LESSON]
 XSPECS = []        # every live sheet, in deck order: the practice workbooks are built from these
 SL = []            # every slide, in order
 CUR = [None]       # current part number
@@ -456,6 +462,7 @@ def _xsheet(sid, task, data, sol, widths, head, rows=None, cols=None, hints=None
 def HWSLIDE(c, where, extra=None):
     """The homework slide of lesson c: its chapter of the exercise file, by topic, in the booklet's own numbers (booklet_plan.py)."""
     P = BK[c]; e = len(P['exams'])
+    assert LESSON < 8 or len(where) == len(P['groups']), ('homework slide', c, len(where), len(P['groups']))
     rows = [[g, 'תרגילים ' + BKSPAN(c, g) if len(it) > 1 else 'תרגיל ' + BKSPAN(c, g), w] for (g, it), w in zip(P['groups'], where)]
     if e: rows.append(['תרגילים בסגנון בחינה', 'תרגיל 1' if e == 1 else ('תרגילים 1 ו-2' if e == 2 else f'תרגילים 1 עד {e}'), 'כל השיעור'])
     steps = [f'פותחים את הקובץ ״תרגילי הבית״ בכרטיס של שיעור {c} באתר. זה פרק {c} בקובץ התרגילים, ואין בו תרגילים אחרים.',
@@ -568,5 +575,5 @@ def RL(items, start=1):
 
 
 exec(R('content_g.py'))
-for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6h.py', 'content_l6a.py'], 7: ['content_l5h.py', 'content_l6h.py', 'content_l7a.py'], 8: ['content_l5h.py', 'content_l6h.py', 'content_l8a.py']}[LESSON]:
+for _f in {1: ['content_l1a.py', 'content_l1b.py', 'content_l1c.py'], 2: ['content_l2a.py', 'content_l2b.py', 'content_l2c.py'], 3: ['content_l3a.py', 'content_l3b.py', 'content_l3c.py', 'content_l3e.py', 'content_l3d.py'], 4: ['content_l4a.py', 'content_l4b.py', 'content_l4c.py'], 5: ['content_l5h.py', 'content_l5a.py'], 6: ['content_l5h.py', 'content_l6h.py', 'content_l6a.py'], 7: ['content_l5h.py', 'content_l6h.py', 'content_l7a.py'], 8: ['content_l5h.py', 'content_l6h.py', 'content_l8h.py', 'content_l8a.py', 'content_l8b.py'], 9: ['content_l5h.py', 'content_l6h.py', 'content_l8h.py', 'content_l9a.py']}[LESSON]:
     exec(R(_f))

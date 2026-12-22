@@ -83,7 +83,7 @@ if LESSON >= 8:   # Shay, 2026-12-22: exam practice. One question, the stages in
     _js("bt.title='אותה שאלה, על גיליון ריק לגמרי: עם טיפים, רמזים ואפשרות לדלג על שלבים'", "bt.title='אותה שאלה, על גיליון ריק לגמרי'"); _js("else toast('נכון');", '')
     _js("'<button data-x=\"step\" class=\"xl-st\">▶ הצעד הבא</button>'", "'<button data-x=\"step\" class=\"xl-st\">הצעד הבא</button>'")
     js = js.replace("'▶ הצעד הבא'", "'הצעד הבא'").replace("'↺ מההתחלה'", "'מההתחלה'").replace('✔ בדיקה', 'בדיקה')
-    js += '\n' + R('l8lab.js'); LABCSS += R('l8lab.css')
+    js += '\n' + R('l8lab.js') + '\n' + R('anim8.js'); LABCSS += R('l8lab.css')
     slides_html = re.sub(r'<div class="orb"[^>]*></div>', '', slides_html)
 title = f'{COURSE} | שיעור {LESSON} | {LMETA["title"]}'
 html = (f'<!doctype html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{title}</title>\n<style>\n'
