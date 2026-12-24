@@ -54,7 +54,7 @@ LESSONS = [
       ),
  # Shay, 2026-12-22, after the lesson: it stopped at slide 13, which portfolio immunizes. The deck is cut there and closes with an animated summary, ten
  # animated exercises for self study and an appendix on why we multiply; the immunization weights are lesson 9
- dict(k=8, date='22.12.2026', rec_soon=True, h='מח״מ של תיק ושתי דרישות החיסון',
+ dict(k=8, date='22.12.2026', rec='https://youtu.be/ue5coulOZQM', rec_soon=True, h='מח״מ של תיק ושתי דרישות החיסון',
       learn=['התחייבות מול ריבית: ההתחייבות לבדה, אג״ח ארוכה מולה, אג״ח קצרה מולה, והשינוי המשוער לפי המח״מ המתואם', 'מח״מ של תיק: לפי שווי, לפי יחידות ומחיר, ומח״מ של אג״ח עם קופון',
              'חיסון פיננסי: שתי הדרישות, ואיזה מחמישה תיקים מחסן. כאן עצרנו, שקף 13. משקלי החיסון עברו לשיעור 9', 'בכל תרגיל: מה לומדים ממנו, במשפט אחד או שניים',
              'למה כופלים לפני שמחלקים: כפתור הסבר ליד השלבים, ונספח מאויר בסוף המצגת', 'סיכום מונפש: שני המסלולים אל השווי, הנוסחאות אחת אחת, והשלבים לפי סוג השאלה',
