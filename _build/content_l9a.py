@@ -12,9 +12,19 @@ PENJS = """<style style="font-size:20px">
 .see .beam{transform-box:view-box;transform-origin:694px 262px}.see .bagS{transform-box:view-box;transform-origin:130px 262px}.see .bagL{transform-box:view-box;transform-origin:1070px 262px}.see .hat{transform-box:fill-box;transform-origin:center}
 .see svg:has(.s2.show) .beam{transform:rotate(-6deg)}.see svg:has(.s2.show) .hat{transform:translate(46px,-34px) rotate(38deg)}.see svg:has(.s2.show) .joy{opacity:0}.see .sad{opacity:0}.see svg:has(.s2.show) .sad{opacity:1}
 .see svg:has(.s3.show) .beam{transform:none}.see svg:has(.s3.show) .hat{transform:none}.see svg:has(.s3.show) .bagS{transform:scale(.86)}.see svg:has(.s3.show) .bagL{transform:scale(1.14)}.see svg:has(.s3.show) .o2,.see svg:has(.s3.show) .sad{opacity:0}.see svg:has(.s3.show) .joy{opacity:1}
+.cm .bm,.cm .mv,.cm .f1,.cm .f2,.cm .o2,.cm .o1{transition:transform 1s cubic-bezier(.3,1.4,.5,1),opacity .4s}.cm .sad{opacity:0}.cm .bm,.cm .mv{transform-box:view-box}
+.c-bal svg:has(.s2.show) .u1{transform:translateY(-31px)}.c-bal svg:has(.s2.show) .u2{transform:translateY(-95px)}.c-bal svg:has(.s2.show) .u4{transform:translateY(-128px)}.c-bal svg:has(.s3.show) .u3{transform:translateY(-95px)}
+.c-bal svg:has(.s3.show) .o2,.c-piv svg:has(.s3.show) .o2{opacity:0}.c-bal .bob{animation:bob 2.6s ease-in-out infinite alternate!important}@keyframes bob{to{transform:translateY(-7px)}}
+.c-piv .bm{transform-origin:600px 262px}.c-piv .rb{transform-origin:980px 262px}.c-piv svg:has(.s2.show) .rb{transform:scale(.74)}.c-piv svg:has(.s2.show) .bm{transform:rotate(-5deg)}.c-piv svg:has(.s2.show) .joy{opacity:0}.c-piv svg:has(.s2.show) .sad{opacity:1}
+.c-piv svg:has(.s3.show) .bm{transform:none}.c-piv svg:has(.s3.show) .pv{transform:translateX(-44px)}.c-piv svg:has(.s3.show) .joy{opacity:1}.c-piv svg:has(.s3.show) .sad,.c-piv svg:has(.s2.show) .o1,.c-piv svg:has(.s3.show) .p4{opacity:0}
+.c-fix .bm{transform-origin:600px 262px}.cm .joy,.cm .sad{transition:opacity .3s}.c-fix svg:has(.s1.show) .bm{transform:rotate(-5deg);transition-delay:5.5s}.c-fix svg:has(.s1.show) .joy{opacity:0;transition-delay:5.5s}.c-fix svg:has(.s1.show) .sad{opacity:1;transition-delay:5.5s}.c-fix svg:has(.s2.show) :is(.bm,.joy,.sad){transition-delay:0s}.c-fix svg:has(.s2.show) .bm{transform:none}.c-fix svg:has(.s2.show) .joy{opacity:1}.c-fix svg:has(.s2.show) .sad,.c-fix svg:has(.s2.show) .o1{opacity:0}
+.c-fix svg:has(.s2.show) .hop{animation:hop 1.5s cubic-bezier(.4,0,.5,1) forwards!important}@keyframes hop{0%{transform:none}25%{transform:translate(170px,-80px) rotate(90deg)}50%{transform:translate(345px,-102px) rotate(180deg)}75%{transform:translate(520px,-80px) rotate(270deg)}100%{transform:translate(690px,0) rotate(360deg)}}.cm .hop{transform-box:fill-box;transform-origin:center}
+.c-saw svg:has(.s2.show) .saw{animation:saw .5s ease-in-out 6 alternate!important}@keyframes saw{to{transform:translate(-34px,14px)}}.c-saw svg:has(.s2.show) .off{animation:off 1s 2.6s ease-in forwards!important}@keyframes off{to{transform:translate(26px,70px) rotate(38deg)}}.cm .off{transform-box:fill-box;transform-origin:center}.c-saw svg:has(.s3.show) .o1,.c-saw svg:has(.s3.show) .o2{opacity:0}
+.c-det .lens{animation:lens 3s ease-in-out infinite alternate!important}@keyframes lens{from{transform:translateX(-190px)}to{transform:translateX(230px)}}.c-det svg:has(.s3.show) .lens{animation:none!important;transform:translateX(120px)}.c-det svg:has(.s3.show) .o2{opacity:0}
+@media print{.cm *{animation:none!important}}
 </style><script style="font-size:20px">(function(){var still=/still/.test(location.search),NS='http://www.w3.org/2000/svg',Q=new Map();
 function pen(svg){var g=svg.querySelector('.penp');if(!g){g=document.createElementNS(NS,'g');g.setAttribute('class','penp');g.innerHTML='<path d="M0 0 L7 -17 L17 -7 Z" fill="#f3d9a4" stroke="#1b2d55" stroke-width="1.5"/><path d="M0 0 L2.6 -6.4 L6.4 -2.6 Z" fill="#1b2d55"/><path d="M7 -17 L49 -59 L59 -49 L17 -7 Z" fill="#ffb703" stroke="#1b2d55" stroke-width="1.5"/><path d="M49 -59 L56 -66 Q62 -68 66 -62 L66 -56 L59 -49 Z" fill="#ff6b4a" stroke="#1b2d55" stroke-width="1.5"/>';svg.appendChild(g);}return g;}
-function one(p,g,svg){return new Promise(function(done){var L=p.getTotalLength(),D=Math.max(170,Math.min(850,L*1.7)),t0=null;p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;p.style.opacity=1;
+function one(p,g,svg){return new Promise(function(done){var L=p.getTotalLength(),D=Math.max(110,Math.min(650,L*1.25)),t0=null;p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;p.style.opacity=1;
 function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),q=p.getPointAtLength(L*k),m=svg.getScreenCTM().inverse().multiply(p.getScreenCTM()),z=svg.createSVGPoint();z.x=q.x;z.y=q.y;z=z.matrixTransform(m);p.style.strokeDashoffset=L*(1-k);g.setAttribute('transform','translate('+z.x+' '+z.y+')');k<1?requestAnimationFrame(f):(p.style.strokeDasharray='',p.style.strokeDashoffset='',done());}requestAnimationFrame(f);});}
 function run(el){var svg=el.ownerSVGElement;if(still||!svg.getClientRects().length)return;var P=[].slice.call(el.querySelectorAll('path')).filter(function(p){return !p.closest('.sad')});P.forEach(function(p){p.style.opacity=0;});
 Q.set(svg,(Q.get(svg)||Promise.resolve()).then(async function(){var g=pen(svg);g.style.opacity=1;for(var i=0;i<P.length;i++)await one(P[i],g,svg);g.style.opacity=0;}));}
@@ -62,6 +72,22 @@ def _bag(cx, col, k, hat=''):
     return (P(f'M{cx - 40 * k} 262 Q{cx - 66 * k} 200 {cx - 18 * k} 172 L{cx - 26 * k} 152 Q{cx} 162 {cx + 26 * k} 152 L{cx + 18 * k} 172 Q{cx + 66 * k} 200 {cx + 40 * k} 262 Z') + P(f'M{cx - 18 * k} 172 Q{cx} 180 {cx + 18 * k} 172', 4)
             + P(f'M{cx - 15} 205 v7', 7, NV) + P(f'M{cx + 15} 205 v7', 7, NV) + f'<g class="joy">{P(f"M{cx - 15} 228 Q{cx} 243 {cx + 15} 228", 4, NV)}</g><g class="sad">{P(f"M{cx - 13} 238 Q{cx} 222 {cx + 13} 238", 4, NV)}</g>' + hat)
 _S, _L2 = _x(1), _x(6)
+VI = '#6d4df2'
+_P = lambda d, w=5, c=NV: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}"/>'
+_mk3 = [f'<g class="st s{i}" data-n="{i * 10}"></g>' for i in (1, 2, 3)]
+def _man(x, y, col, arm='', face='joy'):
+    """A stick figure standing on y: head, eyes, mouth, body, legs."""
+    m = {'joy': f'M{x - 9} {y - 143} Q{x} {y - 134} {x + 9} {y - 143}', 'flat': f'M{x - 9} {y - 140} H{x + 9}', 'o': f'M{x - 6} {y - 139} a6 7 0 1 1 12 0 a6 7 0 1 1 -12 0'}[face]
+    return (_P(f'M{x - 28} {y - 150} a28 30 0 1 1 56 0 a28 30 0 1 1 -56 0', 5, col) + _P(f'M{x - 10} {y - 157} v6', 6) + _P(f'M{x + 10} {y - 157} v6', 6) + _P(m, 4) + _P(f'M{x} {y - 120} V{y - 50} L{x - 24} {y}', 5, col) + _P(f'M{x} {y - 50} L{x + 24} {y}', 5, col) + arm)
+def _say(n, x, y, w, t, tx, d=.6, fs=21):
+    """A speech bubble with a tail toward (tx, y + 52)."""
+    return GS(n, f'<path d="M{x - w / 2} {y - 26} H{x + w / 2} V{y + 22} H{(x + tx) / 2 + 16} L{tx} {y + 50} L{(x + tx) / 2 - 12} {y + 22} H{x - w / 2} Z" fill="#fff" stroke="{NV}" stroke-width="2.5" stroke-linejoin="round"/>' + T(x, y + 6, t, fs, NV, 700), 'pop', d)
+def COMIC(sid, cls, title, name, svg, cards, kick, alt):
+    """A drawing made by the pen, a step a click, right after the exercise it closes. Deck only."""
+    if MODE != 'deck': return
+    S(sid, name, title, f'<div class="nx1 cm {cls}" style="width:96%;margin:-6px auto 4px">' + DIAG(svg + ''.join(_mk3[:len(cards)]), 1200, 396, alt) + f'</div><div class="cap5" style="grid-template-columns:repeat({len(cards)},1fr)">'
+      + ''.join(ST(i, f'<b>{h}</b><p>{TX(t)}</p>', cls='card') for i, (h, t) in enumerate(cards, 1)) + '</div>', kick=kick, cls='anim8')
+_GR = _P('M40 354 H1160', 3, '#9aa5b8')
 _see = (PEN(1, f'<path d="M694 268 L640 352 H748 Z" stroke="{NV}" stroke-width="5"/><path d="M676 318 v6" stroke="{NV}" stroke-width="6"/><path d="M712 318 v6" stroke="{NV}" stroke-width="6"/><path d="M680 338 H708" stroke="{NV}" stroke-width="4"/><path d="M40 354 H1160" stroke="#9aa5b8" stroke-width="3"/>')
         + GS(1, T(694, 384, 'ההתחייבות: מח״מ 4', 22, NV, 800), 'pop', .9)
         + '<g class="beam">' + PEN(1, f'<path d="M60 262 H1140" stroke="{CO}" stroke-width="9"/>') + PEN(1, '<g class="bagS">' + _bag(_S, TE, 1.1) + '</g>') + PEN(1, '<g class="bagL">' + _bag(_L2, '#6d4df2', 1.1, f'<g class="hat"><path d="M{_L2 - 34} 146 H{_L2 + 34}" stroke="{NV}" stroke-width="6"/><path d="M{_L2 - 20} 146 V112 H{_L2 + 20} V146" stroke="{NV}" stroke-width="5"/></g>') + '</g>')
@@ -130,6 +156,21 @@ EX8('q-6', 2, 'האם החיסון עובד?',
     learn='X זזה פחות מההתחייבות, ו-Y יותר. ההפרשים מתקזזים.',
     whym=('1,000', .05, 6, '1,340.10', .04, '1,059.10', '״מעוז״'))
 
+_b4 = [1000 * (1.05 / 1.04) ** k for k in (2, 6, 8)]
+assert [f2(x) for x in _b4] == ['1,019.32', '1,059.10', f2(_b4[2])] and f2(_b4[0] / 3 + _b4[2] * 2 / 3) == '1,059.48'
+def _ball(x, c1, c2, face):
+    y = 236
+    m = {'flat': f'M{x - 13} {y + 18} H{x + 13}', 'sad': f'M{x - 14} {y + 24} Q{x} {y + 10} {x + 14} {y + 24}', 'o': f'M{x - 10} {y + 20} a10 13 0 1 1 20 0 a10 13 0 1 1 -20 0', 'joy': f'M{x - 16} {y + 14} Q{x} {y + 32} {x + 16} {y + 14}'}[face]
+    return '<g class="bob">' + _P(f'M{x} {y - 58} C{x - 66} {y - 58} {x - 62} {y + 36} {x} {y + 58}', 5, c1) + _P(f'M{x} {y - 58} C{x + 66} {y - 58} {x + 62} {y + 36} {x} {y + 58}', 5, c2) + _P(f'M{x - 14} {y - 14} v8', 7) + _P(f'M{x + 14} {y - 14} v8', 7) + _P(m, 4) + _P(f'M{x} {y + 58} l-7 10 h14 Z', 4, c1) + _P(f'M{x} {y + 68} q-12 14 0 26 q10 10 0 18', 3, NV) + '</g>'
+COMIC('c-bal', 'c-bal', 'הריבית ירדה, וכולם עולים. מי עולה בדיוק כמו ההתחייבות?', 'הבלונים של ״מעוז״',
+      PEN(1, _GR) + '<g class="mv u1">' + PEN(1, _ball(170, TE, TE, 'flat')) + '</g><g class="mv u2">' + PEN(1, _ball(460, NV, NV, 'sad')) + '</g><g class="mv u4">' + PEN(1, _ball(1040, VI, VI, 'o')) + '</g><g class="mv u3">' + PEN(3, _ball(750, TE, VI, 'joy')) + '</g>'
+      + GS(1, T(170, 384, 'אג״ח X', 22, TE, 800) + T(460, 384, 'ההתחייבות', 22, NV, 800) + T(1040, 384, 'אג״ח Y', 22, VI, 800), 'pop', .5) + GS(3, T(750, 384, 'התיק המחסן', 22, CO, 800), 'pop', .3)
+      + GS(2, BADGE(300, 300, f2(_b4[0]), TE, fs=20) + BADGE(590, 300, f2(_b4[1]), NV, fs=20) + BADGE(910, 300, f2(_b4[2]), VI, fs=20), 'pop', .8) + '<g class="o2">' + _say(2, 860, 40, 176, 'אני בחלל!', 985, 1.2) + '</g>'
+      + GS(3, f'<path d="M520 141 H690" fill="none" stroke="{CO}" stroke-width="4" stroke-dasharray="9 8"/>' + BADGE(750, 60, '1,059.48', CO, fs=20), 'pop', 1.4),
+      [('כל אחד מתחיל ב-1,000 ש״ח', 'התשואה 5%. X לשנתיים, ההתחייבות ל-6 שנים, ו-Y ל-8 שנים.'),
+       ('התשואה יורדת ל-4%', 'ככל שהמח״מ ארוך יותר, עולים יותר. X נשארת מאחור, ו-Y עולה יותר מדי.'),
+       ('שליש X ושני שלישים Y', 'ביחד הן עולות ל-1,059.48 ש״ח, מול 1,059.10 של ההתחייבות. ההפרש 0.39 בלבד.')], 'חלק 1 · אחרי תרגיל 2', 'ארבעה בלונים: שתי האג״ח, ההתחייבות והתיק, עולים כשהתשואה יורדת')
+
 REMIND = ('lever', 'שכחתם? משקלי החיסון')
 _n = (9.1 - 6.4) / (9.1 - 2.5)
 assert [p2(2.5 / 9.1), p2(2.7 / 9.1), p2(_n), p2(1 - _n)] == ['27.47%', '29.67%', '40.91%', '59.09%'] and f2(_n * 2.5 + (1 - _n) * 9.1) == '6.40'
@@ -186,6 +227,17 @@ EX8('x-11', 4, 'התחייבות בשני תשלומים',
     done='482.14 ש״ח באג״ח הקצרה.',
     learn='התשלומים כתובים בשאלה, ולכן רק מחלקים.')
 
+assert [f2(_p2), f2(_p6)] == ['445.00', '352.48'] and f2((_D - 2) * _p2) == f2((6 - _D) * _p6)
+_tri = lambda x: _P(f'M{x} 268 L{x - 50} 352 H{x + 50} Z') + _P(f'M{x - 17} 318 v6', 6) + _P(f'M{x + 17} 318 v6', 6) + _P(f'M{x - 13} 338 H{x + 13}', 4)
+COMIC('c-piv', 'c-piv', 'למה המח״מ 3.77, ולא 4?', 'נקודת המשען של ״מרחב״',
+      PEN(1, _GR) + '<g class="mv pv">' + PEN(1, _tri(600)) + '</g><g class="bm">' + PEN(1, _P('M110 262 H1090', 9, CO)) + PEN(1, _bag(220, TE, 1.1)) + '<g class="mv rb">' + PEN(1, _bag(980, VI, 1.1)) + '</g>'
+      + GS(1, T(220, 296, 'שנה 2', 21, TE, 800) + T(980, 296, 'שנה 6', 21, VI, 800), 'pop', .8) + '</g>'
+      + '<g class="o1">' + GS(1, BADGE(220, 110, 'תשלום 500', TE, fs=21) + BADGE(980, 110, 'תשלום 500', VI, fs=21), 'pop', 1) + '</g>' + GS(2, BADGE(220, 110, 'היום 445.00', TE, fs=21) + BADGE(980, 110, 'היום 352.48', VI, fs=21), 'pop', .5)
+      + '<g class="o2">' + _say(2, 760, 150, 200, 'למה התכווצתי?', 900, 1.1) + '</g>' + '<g class="p4">' + GS(1, T(600, 384, '4', 24, NV, 800), 'pop', .8) + '</g>' + GS(3, T(556, 384, '3.77', 24, CO, 800), 'pop', .9),
+      [('שני תשלומים שווים', 'לפי התשלומים בלבד, נקודת המשען היא באמצע: שנה 4.'),
+       ('אבל שוקלים לפי השווי היום', 'התשלום הרחוק שווה היום פחות. צד התשלום הקרוב כבד יותר, והנדנדה נוטה אליו.'),
+       ('נקודת המשען זזה', 'היא מתקרבת לתשלום הכבד: 3.77. זה המח״מ של ההתחייבות.')], 'חלק 2 · אחרי תרגיל 4', 'נדנדה שנקודת המשען שלה זזה משנה 4 ל-3.77')
+
 REMIND = ('weight', 'שכחתם? משקל בתיק')
 assert round((3e5 * 1.5 + 2e5 * 8.5) / 5e5, 2) == 4.3 and (8.5 - 5) / 7 == .5
 EX8('q-fx', 5, 'תיקון של תיק קיים',
@@ -205,6 +257,15 @@ EX8('q-fx', 5, 'תיקון של תיק קיים',
     traps={'B6': [('=AVERAGE(B4:B5)', 'זה ממוצע פשוט. הוא יוצא 5 ונראה כאילו התיק מחוסן, אבל רוב הכסף באג״ח הקצרה.')], 'D4': [('=(B1-B4)/(B5-B1)', 'במכנה ההפרש בין שתי האג״ח: B5 פחות B4.')], 'F4': [('=C4-E4', 'הסימן הפוך: הדרוש פחות הקיים. תוצאה שלילית היא מכירה.')]}, wide=True,
     done='מעבירים 50,000 ש״ח מהקצרה לארוכה.',
     learn='שווי מתאים לא מספיק. בודקים את המח״מ, מחשבים את הדרוש, וההפרש הוא הפעולה.')
+
+assert 250000 * (5 - 1.5) == 250000 * (8.5 - 5)
+_mini = _P('M233 262 Q214 226 243 212 L238 200 H272 L267 212 Q296 226 277 262 Z', 5, CO) + _P('M249 234 v4', 5) + _P('M261 234 v4', 5) + _P('M249 248 h12', 3)
+COMIC('c-fix', 'c-fix', 'הנדנדה של ״כרמל״: 50,000 ש״ח עוברים צד', 'הנדנדה של ״כרמל״',
+      PEN(1, _GR + _tri(600)) + '<g class="bm">' + PEN(1, _P('M90 262 H1110', 9, CO)) + PEN(1, _bag(170, TE, 1.05)) + PEN(1, _bag(1030, VI, 1.05)) + '<g class="hop">' + PEN(1, _mini) + '</g>'
+      + GS(1, T(170, 296, 'קצרה: מח״מ 1.5', 21, TE, 800) + T(1030, 296, 'ארוכה: מח״מ 8.5', 21, VI, 800), 'pop', .8) + '</g>' + GS(1, T(600, 384, 'ההתחייבות: מח״מ 5', 22, NV, 800), 'pop', .8)
+      + '<g class="o1">' + GS(1, BADGE(330, 90, '300,000', TE, fs=22) + BADGE(870, 90, '200,000', VI, fs=22), 'pop', 1) + '</g>' + GS(2, BADGE(330, 90, '250,000', TE, fs=22) + BADGE(870, 90, '250,000', VI, fs=22), 'pop', 1.5) + _say(2, 600, 40, 250, 'סליחה, אני עובר!', 600, .1),
+      [('היום: התיק קצר מדי', 'שני הצדדים במרחק 3.5 שנים מההתחייבות, אבל בקצרה יש יותר כסף. מח״מ התיק 4.30.'),
+       ('מוכרים 50,000 מהקצרה וקונים את הארוכה', 'סך התיק לא השתנה, 500,000 ש״ח. עכשיו 250,000 בכל צד, והמח״מ 5.')], 'חלק 2 · אחרי תרגיל 5', 'שק כסף קטן קופץ מהצד הקצר לצד הארוך, והנדנדה מתאזנת')
 
 REMIND = ('lever', 'שכחתם? משקלי החיסון')
 _V = 1e5 / 1.04 ** 3; _w1 = (3.69 - 3) / 2.69; _inv = _V * (1 - _w1)
@@ -228,6 +289,17 @@ EX8('q-by', 6, 'כמה יחידות קונים',
     traps={'B9': [('=(B5-B2)/(B5-B4)', 'זה המשקל של הקצרה. ביקשו את האג״ח עם הקופון, הארוכה.')], 'B10': [('=B1*B9', 'משקיעים לפי השווי היום, B8, ולא לפי התשלום העתידי.')], 'B11': [('=B10/1000', 'מחלקים במחיר היום, לא בערך הנקוב.')]}, done='62 יחידות.',
     learn='הסדר קבוע: שווי ההתחייבות, משקל, סכום, ורק בסוף יחידות.')
 
+assert f2(62 * 1072.6) == '66,501.20' and f2(62 * 1072.6 - _inv) == '404.82'
+_doc = lambda x, y, w=120, h=84, c=TE: _P(f'M{x} {y} H{x + w} V{y + h} H{x} Z', 4, c) + _P(f'M{x + 16} {y + 24} H{x + w - 16}', 3, c)
+COMIC('c-saw', 'c-saw', '61.62 יחידות: מי מנסר את האג״ח?', 'המסור של ״דקל״',
+      PEN(1, _GR + _P('M330 354 V262 H880 V354', 5)) + PEN(1, _man(180, 354, TE, _P('M180 260 L236 236', 5, TE) + _P('M180 260 L140 292', 5, TE))) + PEN(1, ''.join(_doc(370 + i * 7, 176 - i * 7) for i in range(3))) + GS(1, T(444, 236, '61', 34, TE, 800), 'pop', .8)
+      + _say(1, 190, 56, 300, '61.62 יחידות, בבקשה', 200, .6)
+      + PEN(2, _man(1030, 354, VI, _P('M1030 262 L930 200', 5, VI) + _P('M1030 262 L1074 292', 5, VI), 'o')) + PEN(2, _P('M640 178 H716 V262 H640 Z', 4, CO) + _P('M656 204 H702', 3, CO)) + '<g class="off">' + PEN(2, _P('M722 178 H766 V262 H722 Z', 4, CO)) + '</g>'
+      + '<g class="saw">' + PEN(2, _P('M932 186 L936 214 L906 214 L904 186 Z', 5) + _P('M904 188 L716 170 L720 186 l12 -6 l10 8 l12 -6 l10 8 l12 -6 l10 8 l12 -6 l10 8 l12 -6 l10 8 l12 -6 l10 8 l12 -6 l10 8 L904 206', 4)) + '</g>'
+      + '<g class="o2">' + _say(2, 960, 56, 330, 'מוכרים רק יחידות שלמות', 1020, .6) + '</g>' + GS(3, BADGE(600, 90, '62 × 1,072.60 = 66,501.20', CO, fs=24, padx=18) + BADGE(600, 136, '66,501.20 - 66,096.38 = 404.82', NV, fs=22, padx=16), 'pop', .3),
+      [('הגיליון מחזיר 61.62', 'זו התוצאה של סכום ההשקעה חלקי המחיר.'), ('אי אפשר לקנות 0.62 של אג״ח', 'לכן מעגלים ליחידה הקרובה. מעגלים רק עכשיו, בסוף.'),
+       ('62 יחידות', 'העיגול מוסיף 404.82 ש״ח להשקעה, פחות מחצי אחוז משווי ההתחייבות. החיסון כמעט מדויק.')], 'חלק 2 · אחרי תרגיל 6', 'לקוח מבקש 61.62 יחידות, והמוכר מנסר אג״ח')
+
 REMIND = ('weight', 'שכחתם? משקל בתיק')
 assert (800 * 5 - 200 * 2) / 600 == 6 and [f2(x) for x in (4000 / 600, 2 * 5 - 2, (5 - .75 * 2) / .25, (400 + 600 * 5) / 800)] == ['6.67', '8.00', '14.00', '4.25']
 EX8('q-ex', 7, 'חילוץ המח״מ החסר',
@@ -247,6 +319,16 @@ EX8('q-ex', 7, 'חילוץ המח״מ החסר',
     [230, 100, 100, 150], [1], fmt={'C4': 'num2', 'C6': 'num2', 'D2': 'num0', 'D3': 'num0', 'D4': 'num0', 'B4': 'num0'},
     traps={'C4': [('=D2/B4', 'הפחיתו קודם את מה שהקצרה נותנת: D4, לא D2.'), ('=2*C2-C3', 'זה נכון רק כשחצי מהכסף בכל אג״ח.')]}, done='מח״מ של 6 שנים.',
     learn='חילוץ הוא אותה טבלה, כשנתון אחד חסר: מתחילים ממה שדרוש לתיק, מפחיתים את הידוע, ומחלקים.')
+
+COMIC('c-det', 'c-det', 'הבלש של ״ארז״: מי צריך להביא את 3,600 החסרים?', 'הבלש של ״ארז״',
+      PEN(1, _GR + _P('M250 250 H1130 V330 H250 Z', 5) + _P('M338 250 V330', 5, TE)) + GS(1, T(294, 298, '400', 24, TE, 800) + T(294, 240, 'קצרה', 20, TE, 800) + T(1010, 238, 'דרוש לתיק: 4,000', 22, NV, 800), 'pop', .8)
+      + PEN(1, _man(130, 354, NV, _P('M130 260 L186 222', 5) + _P('M130 260 L96 294', 5) + _P('M86 178 Q130 164 174 178', 6, CO) + _P('M102 172 Q106 134 130 142 Q154 134 158 172', 5, CO), 'flat'))
+      + '<g class="lens">' + PEN(1, _P('M640 290 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0', 7, CO) + _P('M656 330 L604 378', 9, CO)) + '</g>'
+      + '<g class="o2">' + _say(1, 300, 60, 330, 'מישהו כאן חייב 3,600', 170, .8) + '</g>'
+      + GS(2, BADGE(760, 170, '4,000 - 400 = 3,600', CO, fs=24, padx=18), 'pop', .2) + '<g transform="translate(818 150) scale(.72)">' + PEN(3, _bag(0, VI, .9)) + '</g>'
+      + GS(3, BADGE(760, 118, '3,600 / 600 = 6', VI, fs=24, padx=18), 'pop', .5) + _say(3, 1040, 60, 210, 'נתפסתי. 6 שנים', 900, 1),
+      [('מה יש ומה חסר', 'התיק צריך 4,000. הקצרה הביאה 200 × 2, כלומר 400 בלבד.'), ('מפחיתים את הידוע', 'חסרים 3,600, ורק האג״ח הארוכה יכולה להביא אותם.'),
+       ('מחלקים בכסף שלה', 'בארוכה 600 ש״ח, ולכן המח״מ שלה 6 שנים.')], 'חלק 2 · אחרי תרגיל 7', 'בלש עם זכוכית מגדלת מחפש את החלק החסר, ומוצא את האג״ח הארוכה')
 
 # ================================================================ part 3: the formulas, from the words of a question to its formula, the common mistakes, the homework
 REMIND = ('lever', 'שכחתם? משקלי החיסון')
