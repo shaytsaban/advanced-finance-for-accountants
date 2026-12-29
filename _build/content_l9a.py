@@ -1,4 +1,4 @@
-# Lesson 9 (29.12.2026, draft): the immunization weights, and everything after them. Shay, 2026-12-22: ״את היתר תדחף לשיעור הבא״. The exercises were built for
+# Lesson 9 (29.12.2026, final, no draft label: Shay, 2026-12-29): the immunization weights, and everything after them. Shay, 2026-12-22: ״את היתר תדחף לשיעור הבא״. The exercises were built for
 # lesson 8 in the exam shape; here they are numbered from 1, each with a note of what it teaches, and the first slide finds the weights in a picture before the rule.
 # Shared: content_l8h.py. No exercise may rest on a formula that was not taught.
 SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='משקלי החיסון', body='', cls='', kick=None))
