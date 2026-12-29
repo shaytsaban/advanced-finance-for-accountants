@@ -4,6 +4,22 @@
 SL.append(dict(id='s-title', title='פתיחה', kind='title', part=None, h='משקלי החיסון', body='', cls='', kick=None))
 
 # ================================================================ part 1: from checking a portfolio to finding it
+def PEN(n, inner, d=0.0, cls=''):
+    """An svg group whose strokes are drawn by a visible pen, one after another, on click n (PENJS). In the summary: a plain drawing."""
+    return f'<g class="st pen {cls}" data-n="{n * 10}">{inner}</g>' if MODE == 'deck' else GS(n, inner, 'draw', d)
+PENJS = """<style style="font-size:20px">
+.penp{pointer-events:none}.pen path{fill:none;stroke-linecap:round;stroke-linejoin:round}.see .beam,.see .bagS,.see .bagL,.see .hat,.see .sad,.see .joy,.see .o2{transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.see .beam{transform-box:view-box;transform-origin:694px 262px}.see .bagS{transform-box:view-box;transform-origin:130px 262px}.see .bagL{transform-box:view-box;transform-origin:1070px 262px}.see .hat{transform-box:fill-box;transform-origin:center}
+.see svg:has(.s2.show) .beam{transform:rotate(-6deg)}.see svg:has(.s2.show) .hat{transform:translate(46px,-34px) rotate(38deg)}.see svg:has(.s2.show) .joy{opacity:0}.see .sad{opacity:0}.see svg:has(.s2.show) .sad{opacity:1}
+.see svg:has(.s3.show) .beam{transform:none}.see svg:has(.s3.show) .hat{transform:none}.see svg:has(.s3.show) .bagS{transform:scale(.86)}.see svg:has(.s3.show) .bagL{transform:scale(1.14)}.see svg:has(.s3.show) .o2,.see svg:has(.s3.show) .sad{opacity:0}.see svg:has(.s3.show) .joy{opacity:1}
+</style><script style="font-size:20px">(function(){var still=/still/.test(location.search),NS='http://www.w3.org/2000/svg',Q=new Map();
+function pen(svg){var g=svg.querySelector('.penp');if(!g){g=document.createElementNS(NS,'g');g.setAttribute('class','penp');g.innerHTML='<path d="M0 0 L7 -17 L17 -7 Z" fill="#f3d9a4" stroke="#1b2d55" stroke-width="1.5"/><path d="M0 0 L2.6 -6.4 L6.4 -2.6 Z" fill="#1b2d55"/><path d="M7 -17 L49 -59 L59 -49 L17 -7 Z" fill="#ffb703" stroke="#1b2d55" stroke-width="1.5"/><path d="M49 -59 L56 -66 Q62 -68 66 -62 L66 -56 L59 -49 Z" fill="#ff6b4a" stroke="#1b2d55" stroke-width="1.5"/>';svg.appendChild(g);}return g;}
+function one(p,g,svg){return new Promise(function(done){var L=p.getTotalLength(),D=Math.max(170,Math.min(850,L*1.7)),t0=null;p.style.strokeDasharray=L+' '+L;p.style.strokeDashoffset=L;p.style.opacity=1;
+function f(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),q=p.getPointAtLength(L*k),m=svg.getScreenCTM().inverse().multiply(p.getScreenCTM()),z=svg.createSVGPoint();z.x=q.x;z.y=q.y;z=z.matrixTransform(m);p.style.strokeDashoffset=L*(1-k);g.setAttribute('transform','translate('+z.x+' '+z.y+')');k<1?requestAnimationFrame(f):(p.style.strokeDasharray='',p.style.strokeDashoffset='',done());}requestAnimationFrame(f);});}
+function run(el){var svg=el.ownerSVGElement;if(still||!svg.getClientRects().length)return;var P=[].slice.call(el.querySelectorAll('path')).filter(function(p){return !p.closest('.sad')});P.forEach(function(p){p.style.opacity=0;});
+Q.set(svg,(Q.get(svg)||Promise.resolve()).then(async function(){var g=pen(svg);g.style.opacity=1;for(var i=0;i<P.length;i++)await one(P[i],g,svg);g.style.opacity=0;}));}
+addEventListener('DOMContentLoaded',function(){document.querySelectorAll('g.pen').forEach(function(el){var on=el.classList.contains('show');new MutationObserver(function(){var n=el.classList.contains('show');if(n&&!on)run(el);on=n;}).observe(el,{attributes:true,attributeFilter:['class']});});});})();</script>"""
+
 REMIND = ('imm', 'שכחתם? מה זה חיסון פיננסי')
 opener(1, 'משקלי החיסון', 'שאלת החלק: כמה להשקיע בכל אג״ח כדי ששתי הדרישות יתקיימו?',
        ['כאן עצרנו: חמישה תיקים, ואחד שמחסן', 'מחמישה ניסיונות לחישוב אחד', 'הכלי: משקלי החיסון', 'תרגילים 1 עד 3: כמה משקיעים, האם זה עובד, ומשקל באחוזים'], 30)
@@ -27,9 +43,9 @@ assert (6 - 4) / (6 - 1) == .4 and [1200 * x for x in (.4, .6)] == [480, 720]
 _x = lambda d: 130 + (d - 1) * 188
 _g = [(f'<line x1="70" y1="190" x2="1130" y2="190" stroke="{NV}" stroke-width="4"/>' + ''.join(f'<line x1="{_x(k)}" y1="182" x2="{_x(k)}" y2="198" stroke="{NV}" stroke-width="3"/>' for k in range(1, 7)))
       + ''.join((f'<circle cx="{_x(k)}" cy="190" r="24" fill="{c}"/>' + T(_x(k), 197, k, 22, '#fff', 800) + T(_x(k), 244, nm, 21, c, 800)) for i, (k, nm, c) in enumerate(((1, 'קצרה', TE), (6, 'ארוכה', '#6d4df2'), (4, 'ההתחייבות', NV)))),
-      GS(1, f'<path d="M{_x(1)} 160 Q{(_x(1) + _x(4)) / 2} 60 {_x(4)} 160" fill="none" stroke="{TE}" stroke-width="4"/>', 'draw') + GS(1, BADGE((_x(1) + _x(4)) / 2, 112, 'מרחק 3', TE, fs=21, padx=16), 'pop', .4)
-      + GS(1, f'<path d="M{_x(4)} 160 Q{(_x(4) + _x(6)) / 2} 60 {_x(6)} 160" fill="none" stroke="#6d4df2" stroke-width="4"/>', 'draw', .3) + GS(1, BADGE((_x(4) + _x(6)) / 2, 112, 'מרחק 2', '#6d4df2', fs=21, padx=16), 'pop', .7),
-      GS(2, f'<path d="M{_x(1)} 40 V26 H{_x(6)} V40" fill="none" stroke="{CO}" stroke-width="3.4"/>', 'draw') + GS(2, BADGE((_x(1) + _x(6)) / 2, 34, 'המרחק כולו: 5', CO, fs=21, padx=16), 'pop', .4),
+      PEN(1, f'<path d="M{_x(1)} 160 Q{(_x(1) + _x(4)) / 2} 60 {_x(4)} 160" fill="none" stroke="{TE}" stroke-width="4"/>') + GS(1, BADGE((_x(1) + _x(4)) / 2, 112, 'מרחק 3', TE, fs=21, padx=16), 'pop', .4)
+      + PEN(1, f'<path d="M{_x(4)} 160 Q{(_x(4) + _x(6)) / 2} 60 {_x(6)} 160" fill="none" stroke="#6d4df2" stroke-width="4"/>') + GS(1, BADGE((_x(4) + _x(6)) / 2, 112, 'מרחק 2', '#6d4df2', fs=21, padx=16), 'pop', .7),
+      PEN(2, f'<path d="M{_x(1)} 40 V26 H{_x(6)} V40" fill="none" stroke="{CO}" stroke-width="3.4"/>') + GS(2, BADGE((_x(1) + _x(6)) / 2, 34, 'המרחק כולו: 5', CO, fs=21, padx=16), 'pop', .4),
       GS(3, BADGE(_x(1) + 20, 288, '2 / 5 = 40%', TE, fs=22, padx=16), 'pop') + GS(3, BADGE(_x(6) - 20, 288, '3 / 5 = 60%', '#6d4df2', fs=22, padx=16), 'pop', .4),
       GS(4, BADGE(_x(1) + 20, 332, '1,200 × 40% = 480', TE, fs=22, padx=16), 'pop') + GS(4, BADGE(_x(6) - 20, 332, '1,200 × 60% = 720', '#6d4df2', fs=22, padx=16), 'pop', .4)]
 _cp = [('1. שמים על ציר', 'המח״מ של הקצרה 1, של הארוכה 6, ושל ההתחייבות 4.'), ('2. מודדים מרחק', 'ההתחייבות רחוקה 3 שנים מהקצרה, ו-2 שנים מהארוכה.'), ('3. המרחק כולו', 'בין שתי האג״ח 5 שנים. זה המכנה של שני המשקלים.'),
@@ -38,6 +54,27 @@ S('s-bridge', 'מחמישה ניסיונות לחישוב אחד', 'מחמישה
   '<p class="lead">' + TX('ההתחייבות של ״צוקים״: 1,200 ש״ח, במח״מ 4. קודם מגיעים בחישוב אחד לתיק ג, 480 ו-720 ש״ח, ואז עונים על מח״מ 5.') + '</p>'
   + '<div class="nx1" style="width:93%;margin:-4px auto 2px">' + DIAG(''.join(_g), 1200, 346, 'המרחקים של ההתחייבות משתי האג״ח, והמשקלים שיוצאים מהם') + '</div><div class="cap5">' + ''.join((ST(i, f'<b>{h}</b><p>{TX(t)}</p>', cls='card') if MODE == 'deck' and i else f'<div class="card"><b>{h}</b><p>{TX(t)}</p></div>') for i, (h, t) in enumerate(_cp)) + '</div>'
   + BAND('tip ans5', '<b>ובמח״מ 5?</b> המרחק מהארוכה 1 מתוך 5: 20% בקצרה, 240 ש״ח. המרחק מהקצרה 4 מתוך 5: 80% בארוכה, 960 ש״ח.', 5 if MODE == 'deck' else 0), kick='חלק 1 · מהבדיקה אל החישוב', cls='anim8')
+
+# the same numbers as a seesaw: the liability is the pivot, half and half tips over (portfolio ד of lesson 8, 3.50), 480 and 720 balance
+assert 600 * 3 == 1800 and 600 * 2 == 1200 and 480 * 3 == 720 * 2 == 1440 and (600 * 1 + 600 * 6) / 1200 == 3.5
+def _bag(cx, col, k, hat=''):
+    P = lambda d, w=5, c=col: f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}"/>'
+    return (P(f'M{cx - 40 * k} 262 Q{cx - 66 * k} 200 {cx - 18 * k} 172 L{cx - 26 * k} 152 Q{cx} 162 {cx + 26 * k} 152 L{cx + 18 * k} 172 Q{cx + 66 * k} 200 {cx + 40 * k} 262 Z') + P(f'M{cx - 18 * k} 172 Q{cx} 180 {cx + 18 * k} 172', 4)
+            + P(f'M{cx - 15} 205 v7', 7, NV) + P(f'M{cx + 15} 205 v7', 7, NV) + f'<g class="joy">{P(f"M{cx - 15} 228 Q{cx} 243 {cx + 15} 228", 4, NV)}</g><g class="sad">{P(f"M{cx - 13} 238 Q{cx} 222 {cx + 13} 238", 4, NV)}</g>' + hat)
+_S, _L2 = _x(1), _x(6)
+_see = (PEN(1, f'<path d="M694 268 L640 352 H748 Z" stroke="{NV}" stroke-width="5"/><path d="M676 318 v6" stroke="{NV}" stroke-width="6"/><path d="M712 318 v6" stroke="{NV}" stroke-width="6"/><path d="M680 338 H708" stroke="{NV}" stroke-width="4"/><path d="M40 354 H1160" stroke="#9aa5b8" stroke-width="3"/>')
+        + GS(1, T(694, 384, 'ההתחייבות: מח״מ 4', 22, NV, 800), 'pop', .9)
+        + '<g class="beam">' + PEN(1, f'<path d="M60 262 H1140" stroke="{CO}" stroke-width="9"/>') + PEN(1, '<g class="bagS">' + _bag(_S, TE, 1.1) + '</g>') + PEN(1, '<g class="bagL">' + _bag(_L2, '#6d4df2', 1.1, f'<g class="hat"><path d="M{_L2 - 34} 146 H{_L2 + 34}" stroke="{NV}" stroke-width="6"/><path d="M{_L2 - 20} 146 V112 H{_L2 + 20} V146" stroke="{NV}" stroke-width="5"/></g>') + '</g>')
+        + GS(1, T(_S, 296, 'קצרה: מח״מ 1', 21, TE, 800) + T(_L2, 296, 'ארוכה: מח״מ 6', 21, '#6d4df2', 800) + T((_S + 694) / 2, 246, 'מרחק 3', 21, NV, 700) + T((_L2 + 694) / 2, 246, 'מרחק 2', 21, NV, 700), 'pop', 1.2) + '</g>'
+        + '<g class="o2">' + GS(2, BADGE(330, 120, '600 × 3 = 1,800', TE, fs=22, padx=16) + BADGE(870, 60, '600 × 2 = 1,200', '#6d4df2', fs=22, padx=16), 'pop', .5) + '</g><g class="st s2" data-n="20"></g><g class="st s3" data-n="30"></g>'
+        + GS(3, BADGE(330, 120, '480 × 3 = 1,440', TE, fs=22, padx=16) + BADGE(870, 120, '720 × 2 = 1,440', '#6d4df2', fs=22, padx=16), 'pop', .5))
+if MODE == 'deck':
+    S('s-see', 'הנדנדה של ״צוקים״', 'למה האג״ח הקרובה מקבלת יותר? נדנדה',
+      '<div class="nx1 see" style="width:96%;margin:-6px auto 4px">' + DIAG(_see, 1200, 396, 'נדנדה: ההתחייבות היא נקודת המשען, והאג״ח הקצרה והארוכה יושבות משני צדיה') + '</div><div class="cap5" style="grid-template-columns:repeat(3,1fr)">'
+      + ''.join(ST(i, f'<b>{h}</b><p>{TX(t)}</p>', cls='card') for i, (h, t) in enumerate((
+          ('ההתחייבות היא נקודת המשען', 'הקצרה יושבת במרחק 3 שנים ממנה, והארוכה במרחק 2.'),
+          ('חצי חצי: הנדנדה נופלת', '600 ש״ח בכל אג״ח. הקצרה רחוקה יותר, ולכן מושכת חזק יותר. זה תיק ד: מח״מ 3.50, קצר מדי.'),
+          ('480 ו-720: איזון', 'שני הצדדים מושכים באותה עוצמה. מי שיושבת קרוב צריכה יותר כסף, ולכן הארוכה מקבלת 60%.')), 1)) + '</div>' + PENJS, kick='חלק 1 · בהמחשה', cls='anim8')
 
 assert (6 - 5) / 5 == .2 and [1200 * x for x in (.2, .8)] == [240, 960] and round(.2 * 1 + .8 * 6, 10) == 5
 assert (8 - 5) / (8 - 3) == .6 and round(.6 * 3 + .4 * 8, 10) == 5
@@ -243,7 +280,7 @@ S('s-mist8', 'טעויות נפוצות', 'טעויות נפוצות, והבדי
       ['מחלקים בערך הנקוב במקום במחיר', '״דקל״: 66 יחידות במקום 62', 'יחידות כפול מחיר חייב להחזיר את סכום ההשקעה'],
       ['מחלצים בלי להפחית את הקצרה', '״ארז״: 6.67 במקום 6.00', 'מציבים את המח״מ שיצא, ומחשבים שוב את מח״מ התיק']], cls='mapt')
   + BAND('tip', 'התשובות השגויות בתרגילי השיעור נבנו בדיוק מהטעויות האלה. גם תוצאה שגויה יכולה להופיע ברשימה, ולכן בודקים לפני שמסמנים.'), kick=f'חלק {CUR[0]} · טעויות נפוצות')
-HWSLIDE(9, ['תרגילים 1 עד 3 ו-6', 'תרגילים 4, 5 ו-9'], extra=['מי שלא סיים את תרגילי הבית של שיעור 8, מסיים אותם קודם.'])
+HWSLIDE(9, ['תרגילים 1 עד 3 ו-6', 'תרגילים 4, 5, 7 ו-9'], extra=['מי שלא סיים את תרגילי הבית של שיעור 8, מסיים אותם קודם.'])
 
 # ================================================================ part 4: two more exercises, if time is left. The stages stay hidden until asked for
 opener(4, 'תרגול נוסף', 'שאלת החלק: האם אפשר לפתור בלי לראות את השלבים מראש?',
